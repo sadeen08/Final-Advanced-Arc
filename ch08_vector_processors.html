@@ -1,0 +1,2114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vector Processors Architectures - Final Exam Study Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.1);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 30px;
+            border-bottom: 3px solid #2c3e50;
+        }
+
+        h1 {
+            color: #2c3e50;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .course-name {
+            color: #7f8c8d;
+            font-size: 1.2em;
+            margin: 10px 0;
+        }
+
+        .badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        h2 {
+            color: #2c3e50;
+            font-size: 2em;
+            margin: 30px 0 20px 0;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #3498db;
+        }
+
+        h3 {
+            color: #34495e;
+            font-size: 1.5em;
+            margin: 25px 0 15px 0;
+        }
+
+        h4 {
+            color: #555;
+            font-size: 1.2em;
+            margin: 20px 0 10px 0;
+        }
+
+        .toc {
+            background: #ecf0f1;
+            padding: 25px;
+            border-radius: 8px;
+            margin: 30px 0;
+        }
+
+        .toc-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .toc-item {
+            background: white;
+            padding: 15px;
+            border-radius: 5px;
+            text-decoration: none;
+            color: #2c3e50;
+            border-left: 4px solid #3498db;
+            transition: all 0.3s ease;
+            display: block;
+        }
+
+        .toc-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            border-left-color: #e74c3c;
+        }
+
+        .section {
+            margin: 40px 0;
+            padding: 20px 0;
+        }
+
+        .concept-card {
+            background: #f8f9fa;
+            border-left: 4px solid #3498db;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .key-point {
+            background: #d5f4e6;
+            border-left: 4px solid #27ae60;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+        .warning {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+        .performance-note {
+            background: #e8f4fd;
+            border-left: 4px solid #17a2b8;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        table thead {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        table th, table td {
+            padding: 15px;
+            text-align: left;
+            border: 1px solid #ddd;
+        }
+
+        table tbody tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        table tbody tr:hover {
+            background: #e3f2fd;
+        }
+
+        ul, ol {
+            margin: 15px 0 15px 30px;
+        }
+
+        li {
+            margin: 8px 0;
+        }
+
+        .glossary-term {
+            background: white;
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .glossary-term strong {
+            color: #2c3e50;
+            font-size: 1.1em;
+        }
+
+        .mcq-question {
+            background: white;
+            border: 2px solid #3498db;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+
+        .mcq-options {
+            margin: 15px 0;
+        }
+
+        .mcq-option {
+            padding: 10px;
+            margin: 8px 0;
+            background: #f8f9fa;
+            border-radius: 5px;
+            border-left: 3px solid #95a5a6;
+        }
+
+        .correct-answer {
+            background: #d5f4e6;
+            border-left: 3px solid #27ae60;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        .explanation {
+            color: #555;
+            font-style: italic;
+            margin-top: 5px;
+        }
+
+        .qa-item {
+            background: #f8f9fa;
+            border-left: 4px solid #9b59b6;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .qa-question {
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .qa-answer {
+            color: #555;
+            line-height: 1.8;
+        }
+
+        .reference-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .reference-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .reference-card h4 {
+            color: white;
+            margin-top: 0;
+            border-bottom: 2px solid rgba(255,255,255,0.3);
+            padding-bottom: 10px;
+        }
+
+        .checklist {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .checklist-item {
+            padding: 12px;
+            margin: 8px 0;
+            background: white;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            border: 1px solid #ddd;
+        }
+
+        .checklist-item input[type="checkbox"] {
+            margin-right: 15px;
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .checklist-item label {
+            cursor: pointer;
+            flex: 1;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 2px solid #ecf0f1;
+            color: #7f8c8d;
+        }
+
+        .timeline {
+            position: relative;
+            padding: 20px 0;
+            margin: 30px 0;
+        }
+
+        .timeline-item {
+            padding: 20px;
+            background: white;
+            border-left: 3px solid #3498db;
+            margin: 15px 0 15px 30px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            color: #e74c3c;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .container {
+                box-shadow: none;
+                padding: 20px;
+            }
+            .toc-item:hover {
+                transform: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            h1 {
+                font-size: 1.8em;
+            }
+            h2 {
+                font-size: 1.5em;
+            }
+            .toc-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🖥️ Vector Processors Architectures</h1>
+            <p class="course-name">Advanced Computer Architecture</p>
+            <span class="badge">📚 Final Exam Material</span>
+        </header>
+
+        <!-- Table of Contents -->
+        <div class="toc">
+            <h2>📋 Table of Contents</h2>
+            <div class="toc-grid">
+                <a href="#learning-objectives" class="toc-item">🎯 Learning Objectives</a>
+                <a href="#glossary" class="toc-item">📖 Key Terms & Glossary</a>
+                <a href="#vector-basics" class="toc-item">📊 Vector Processing Basics</a>
+                <a href="#vector-architecture" class="toc-item">🏗️ Vector Architecture Components</a>
+                <a href="#vector-execution" class="toc-item">⚡ Vector Execution Model</a>
+                <a href="#memory-access" class="toc-item">💾 Memory Access Patterns</a>
+                <a href="#performance" class="toc-item">📈 Performance Analysis</a>
+                <a href="#comparisons" class="toc-item">⚖️ Comparisons & Trade-offs</a>
+                <a href="#mcq" class="toc-item">✅ MCQ Bank</a>
+                <a href="#expected-questions" class="toc-item">❓ Expected Questions</a>
+                <a href="#quick-reference" class="toc-item">📌 Quick Reference Cards</a>
+                <a href="#checklist" class="toc-item">✔️ Exam Checklist</a>
+            </div>
+        </div>
+
+<!-- Learning Objectives Section -->
+        <section id="learning-objectives" class="section">
+            <h2>🎯 Learning Objectives</h2>
+            <div class="concept-card">
+                <p>By the end of this chapter, you should be able to:</p>
+                <ul>
+                    <li>Understand the fundamental concepts and motivations behind vector processing architectures</li>
+                    <li>Explain the key components of vector processors (vector registers, functional units, memory system)</li>
+                    <li>Differentiate between vector, scalar, and SIMD architectures</li>
+                    <li>Analyze vector execution models including chaining, chimes, and convoy execution</li>
+                    <li>Describe various memory access patterns (unit stride, non-unit stride, indexed/gather-scatter)</li>
+                    <li>Calculate performance metrics including vector startup time, convoy execution time, and speedup</li>
+                    <li>Evaluate the advantages and limitations of vector processors</li>
+                    <li>Compare vector architectures with multimedia SIMD extensions</li>
+                    <li>Understand vectorization techniques and compiler optimizations</li>
+                    <li>Apply vector processing concepts to solve real-world computational problems</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Key Terms & Glossary Section -->
+        <section id="glossary" class="section">
+            <h2>📖 Key Terms & Glossary</h2>
+            
+            <div class="glossary-term">
+                <strong>Vector Processor</strong><br>
+                A CPU design where instructions operate on one-dimensional arrays (vectors) of data, rather than single data items. Allows multiple data elements to be processed with a single instruction.
+            </div>
+
+            <div class="glossary-term">
+                <strong>Vector Register</strong><br>
+                A register that holds a vector (array) of data elements. Typical vector registers can hold 64-128 elements, each 64 bits wide.
+            </div>
+
+            <div class="glossary-term">
+                <strong>Vector Length (VL)</strong><br>
+                The number of elements in a vector operation. Can be fixed or variable depending on the architecture.
+            </div>
+
+            <div class="glossary-term">
+                <strong>Maximum Vector Length (MVL)</strong><br>
+                The maximum number of elements that can be stored in a vector register. Architecture-specific parameter.
+            </div>
+
+            <div class="glossary-term">
+                <strong>SIMD (Single Instruction Multiple Data)</strong><br>
+                A parallel computing architecture where one instruction operates on multiple data points simultaneously. Vector processors are a type of SIMD architecture.
+            </div>
+
+            <div class="glossary-term">
+                <strong>Vector Functional Unit</strong><br>
+                Execution unit that performs operations on vectors. Can be pipelined to achieve high throughput.
+            </div>
+
+            <div class="glossary-term">
+                <strong>Chaining</strong><br>
+                A technique where the output of one vector operation is immediately forwarded as input to another operation, without waiting for the entire first operation to complete. Reduces overall execution time.
+            </div>
+
+            <div class="glossary-term">
+                <strong>Chime</strong><br>
+                A unit of time required to execute one vector operation, roughly equal to the time to execute one vector of length MVL. Used as a metric for vector performance.
+            </div>
+
+            <div class="glossary-term">
+                <strong>Convoy</strong><br>
+                A set of vector instructions that can execute together in one chime. Instructions in a convoy do not have dependencies that prevent parallel execution.
+            </div>
+
+            <div class="glossary-term">
+                <strong>Unit Stride Access</strong><br>
+                A memory access pattern where consecutive vector elements are stored in consecutive memory locations (stride = 1). Most efficient for vector processors.
+            </div>
+
+            <div class="glossary-term">
+                <strong>Non-Unit Stride Access (Strided Access)</strong><br>
+                A memory access pattern where vector elements are separated by a constant distance (stride) in memory. Less efficient than unit stride but still regular.
+            </div>
+
+            <div class="glossary-term">
+                <strong>Gather-Scatter (Indexed Access)</strong><br>
+                Memory access patterns where vector elements are located at arbitrary addresses specified by an index vector. Gather reads from scattered locations; scatter writes to scattered locations.
+            </div>
+
+            <div class="glossary-term">
+                <strong>Vector Startup Time</strong><br>
+                The latency before the first result of a vector operation is produced. Includes instruction fetch, decode, and pipeline fill time.
+            </div>
+
+            <div class="glossary-term">
+                <strong>Vector Mask Register</strong><br>
+                A special register containing boolean values that control which elements of a vector participate in an operation. Enables conditional execution within vectors.
+            </div>
+
+            <div class="glossary-term">
+                <strong>Strip Mining</strong><br>
+                A compiler technique that breaks loops with trip counts larger than MVL into chunks that fit within the maximum vector length.
+            </div>
+
+            <div class="glossary-term">
+                <strong>Vectorization</strong><br>
+                The process of converting scalar operations in loops into vector operations. Can be done by compilers or manually by programmers.
+            </div>
+
+            <div class="glossary-term">
+                <strong>Multimedia SIMD Extensions</strong><br>
+                Short vector instructions added to general-purpose processors (e.g., SSE, AVX, NEON). Typically operate on 2-8 elements, much shorter than traditional vector processors.
+            </div>
+
+            <div class="glossary-term">
+                <strong>Vector Load/Store Unit</strong><br>
+                Hardware component responsible for moving vectors between memory and vector registers. Can handle various access patterns (unit stride, strided, indexed).
+            </div>
+
+
+        </section>
+
+<!-- Core Concepts: Vector Processing Basics -->
+        <section id="vector-basics" class="section">
+            <h2>📊 Vector Processing Basics</h2>
+
+            <h3>What is Vector Processing?</h3>
+            <div class="concept-card">
+                <p><strong>Definition:</strong> Vector processing is a computing paradigm where a single instruction operates on multiple data elements (a vector) simultaneously, rather than processing one data element at a time.</p>
+                
+                <p><strong>Key Characteristics:</strong></p>
+                <ul>
+                    <li>One instruction controls multiple operations</li>
+                    <li>Data is organized as vectors (1D arrays)</li>
+                    <li>High degree of data-level parallelism</li>
+                    <li>Efficient for regular, predictable computation patterns</li>
+                    <li>Reduced instruction fetch and decode overhead</li>
+                </ul>
+            </div>
+
+            <h3>Motivation for Vector Processors</h3>
+            <div class="key-point">
+                <strong>💡 Why Vector Processors?</strong>
+                <ul>
+                    <li><strong>Performance:</strong> Process multiple data elements per instruction cycle</li>
+                    <li><strong>Energy Efficiency:</strong> One instruction fetch/decode for many operations reduces power</li>
+                    <li><strong>Simplified Control:</strong> Less complex control logic compared to superscalar processors</li>
+                    <li><strong>Scientific Computing:</strong> Ideal for matrix operations, simulations, signal processing</li>
+                    <li><strong>Predictable Performance:</strong> Easier to analyze and optimize than out-of-order processors</li>
+                    <li><strong>Memory Bandwidth:</strong> Efficient utilization through bulk transfers</li>
+                </ul>
+            </div>
+
+            <h3>Vector vs. Scalar Processing</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Aspect</th>
+                        <th>Scalar Processing</th>
+                        <th>Vector Processing</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Data per Instruction</strong></td>
+                        <td>One data element</td>
+                        <td>Multiple data elements (vector)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Loop Execution</strong></td>
+                        <td>Sequential, one iteration at a time</td>
+                        <td>Multiple iterations in parallel</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Instruction Overhead</strong></td>
+                        <td>High (fetch/decode per element)</td>
+                        <td>Low (one fetch/decode for entire vector)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Register Size</strong></td>
+                        <td>Small (64 bits typical)</td>
+                        <td>Large (holds 64-128 elements)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Best For</strong></td>
+                        <td>Irregular control flow, unpredictable branches</td>
+                        <td>Regular data patterns, loops without dependencies</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Code Size</strong></td>
+                        <td>Larger loop code</td>
+                        <td>Compact vector instructions</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Example: Scalar vs. Vector Addition</h3>
+            <div class="concept-card">
+                <h4>Scalar Code (C-style):</h4>
+                <code>for (i = 0; i < 64; i++)<br>
+                &nbsp;&nbsp;C[i] = A[i] + B[i];</code>
+                
+                <p><strong>Scalar Assembly (64 iterations):</strong></p>
+                <ul>
+                    <li>64 × Load A[i]</li>
+                    <li>64 × Load B[i]</li>
+                    <li>64 × Add</li>
+                    <li>64 × Store C[i]</li>
+                    <li>64 × Loop overhead (increment, compare, branch)</li>
+                </ul>
+
+                <h4>Vector Code:</h4>
+                <code>V1 = Load(A[0:63])<br>
+                V2 = Load(B[0:63])<br>
+                V3 = V1 + V2<br>
+                Store(C[0:63], V3)</code>
+                
+                <p><strong>Vector Assembly (4 instructions total!):</strong></p>
+                <ul>
+                    <li>1 Vector Load (A)</li>
+                    <li>1 Vector Load (B)</li>
+                    <li>1 Vector Add</li>
+                    <li>1 Vector Store (C)</li>
+                    <li>No loop overhead!</li>
+                </ul>
+            </div>
+
+            <div class="performance-note">
+                <strong>⚡ Performance Impact:</strong> Vector code reduces instruction count dramatically, eliminates loop control overhead, and enables parallel execution of operations on multiple data elements.
+            </div>
+        </section>
+
+        <!-- Core Concepts: Vector Architecture Components -->
+        <section id="vector-architecture" class="section">
+            <h2>🏗️ Vector Architecture Components</h2>
+
+            <h3>Major Components</h3>
+            <div class="concept-card">
+                <p>A typical vector processor consists of:</p>
+                <ol>
+                    <li><strong>Vector Registers</strong> - Hold vector operands and results</li>
+                    <li><strong>Vector Functional Units</strong> - Perform operations on vectors</li>
+                    <li><strong>Vector Load-Store Unit</strong> - Transfer vectors between memory and registers</li>
+                    <li><strong>Scalar Processor</strong> - Handles control flow and scalar operations</li>
+                    <li><strong>Memory System</strong> - Provides high bandwidth for vector data</li>
+                </ol>
+            </div>
+
+            <h3>1. Vector Registers</h3>
+            <div class="concept-card">
+                <p><strong>Characteristics:</strong></p>
+                <ul>
+                    <li><strong>Size:</strong> Typically 8-32 vector registers per processor</li>
+                    <li><strong>Length:</strong> Each register holds 64-128 elements (MVL = Maximum Vector Length)</li>
+                    <li><strong>Element Width:</strong> Usually 32-bit or 64-bit per element</li>
+                    <li><strong>Total Capacity:</strong> Example: 32 registers × 64 elements × 64 bits = 16 KB of register storage</li>
+                </ul>
+
+                <div class="key-point">
+                    <strong>💡 Key Insight:</strong> Vector registers are much larger than scalar registers. A single vector register can hold as much data as dozens of scalar registers!
+                </div>
+            </div>
+
+            <h3>2. Vector Functional Units</h3>
+            <div class="concept-card">
+                <p><strong>Types of Vector Functional Units:</strong></p>
+                <ul>
+                    <li><strong>Vector Integer Unit:</strong> Integer arithmetic (add, subtract, multiply, etc.)</li>
+                    <li><strong>Vector Floating-Point Unit:</strong> FP operations (add, multiply, divide, sqrt)</li>
+                    <li><strong>Vector Logic Unit:</strong> Logical operations (AND, OR, XOR)</li>
+                    <li><strong>Vector Comparison Unit:</strong> Comparisons that generate mask results</li>
+                </ul>
+
+                <p><strong>Pipelining:</strong> Vector functional units are deeply pipelined</p>
+                <ul>
+                    <li>Typical pipeline depth: 6-8 stages</li>
+                    <li>One result per cycle after pipeline is full</li>
+                    <li>High throughput for long vectors</li>
+                </ul>
+            </div>
+
+            <h3>3. Vector Load-Store Unit</h3>
+            <div class="concept-card">
+                <p><strong>Functions:</strong></p>
+                <ul>
+                    <li>Move vectors between memory and vector registers</li>
+                    <li>Support multiple access patterns:
+                        <ul>
+                            <li><strong>Unit Stride:</strong> Consecutive elements</li>
+                            <li><strong>Constant Stride:</strong> Elements separated by fixed distance</li>
+                            <li><strong>Indexed (Gather/Scatter):</strong> Elements at arbitrary addresses</li>
+                        </ul>
+                    </li>
+                    <li>Often pipelined to overlap multiple memory accesses</li>
+                    <li>Critical for hiding memory latency</li>
+                </ul>
+            </div>
+
+            <h3>4. Vector Length Register (VLR)</h3>
+            <div class="concept-card">
+                <p><strong>Purpose:</strong> Specifies the number of elements in vector operations</p>
+                <ul>
+                    <li>Allows vectors shorter than MVL</li>
+                    <li>Essential for handling loops that aren't exact multiples of MVL</li>
+                    <li>Set by special instructions or implicitly</li>
+                </ul>
+            </div>
+
+            <h3>5. Vector Mask Register</h3>
+            <div class="concept-card">
+                <p><strong>Purpose:</strong> Enable conditional operations within vectors</p>
+                <ul>
+                    <li>One bit per vector element</li>
+                    <li>1 = element participates in operation</li>
+                    <li>0 = element is skipped</li>
+                    <li>Enables vectorization of conditionals: <code>if (x[i] > 0) y[i] = x[i];</code></li>
+                </ul>
+
+                <div class="key-point">
+                    <strong>💡 Example:</strong> Vector mask allows implementing <code>if</code> statements inside vector loops without breaking vectorization!
+                </div>
+            </div>
+
+            <h3>Architecture Diagram (Conceptual)</h3>
+            <div class="concept-card" style="background: #f0f8ff;">
+                <pre style="font-family: monospace; font-size: 0.9em;">
+┌─────────────────────────────────────────────────┐
+│           Scalar Processor Core                 │
+│  (Control Flow, Scalar ALU, Branch Prediction) │
+└─────────────┬───────────────────────────────────┘
+              │
+              ▼
+┌─────────────────────────────────────────────────┐
+│         Vector Register File                    │
+│  V0 [████████████████████] 64 elements × 64bit  │
+│  V1 [████████████████████]                      │
+│  ...                                            │
+│  V31[████████████████████]                      │
+└─────┬───────────────────────────┬───────────────┘
+      │                           │
+      ▼                           ▼
+┌─────────────────┐    ┌──────────────────────┐
+│ Vector Load/    │◄──►│  Vector Functional   │
+│ Store Unit      │    │  Units (Pipelined)   │
+│                 │    │ • FP Add/Sub         │
+│ • Unit Stride   │    │ • FP Multiply        │
+│ • Strided       │    │ • Integer Ops        │
+│ • Indexed       │    │ • Logical Ops        │
+└────────┬────────┘    └──────────────────────┘
+         │
+         ▼
+┌─────────────────────────────────────────────────┐
+│          Memory System                          │
+│  (High Bandwidth, Multiple Banks)               │
+└─────────────────────────────────────────────────┘
+                </pre>
+            </div>
+        </section>
+
+        <!-- Core Concepts: Vector Execution Model -->
+        <section id="vector-execution" class="section">
+            <h2>⚡ Vector Execution Model</h2>
+
+            <h3>Basic Vector Instruction Execution</h3>
+            <div class="concept-card">
+                <p><strong>Execution Timeline:</strong></p>
+                <ol>
+                    <li><strong>Instruction Fetch & Decode</strong></li>
+                    <li><strong>Operand Read:</strong> Read vector operands from vector registers</li>
+                    <li><strong>Execution:</strong> Pipeline processes elements one after another</li>
+                    <li><strong>Write Back:</strong> Results written to destination vector register</li>
+                </ol>
+
+                <p><strong>Key Timing Parameters:</strong></p>
+                <ul>
+                    <li><strong>Startup Time:</strong> Latency until first result appears</li>
+                    <li><strong>Element Processing Time:</strong> Time between consecutive results</li>
+                    <li><strong>Total Time = Startup + (VL - 1) × Element Time</strong></li>
+                </ul>
+            </div>
+
+            <h3>Vector Chaining</h3>
+            <div class="concept-card">
+                <p><strong>Definition:</strong> Technique that allows a vector operation to start as soon as individual elements of its vector operands become available, rather than waiting for the entire vector to be computed.</p>
+
+                <h4>Without Chaining:</h4>
+                <code>V1 = V2 + V3<br>
+                V4 = V1 × V5</code>
+                <p>Must wait for ALL elements of V1 to complete before starting V1 × V5</p>
+
+                <h4>With Chaining:</h4>
+                <p>As soon as first element of V1 is ready, start multiplying it with first element of V5. Pipeline both operations!</p>
+
+                <div class="key-point">
+                    <strong>💡 Benefit:</strong> Reduces execution time by overlapping dependent vector operations. Critical for performance!
+                </div>
+            </div>
+
+            <h3>Convoys and Chimes</h3>
+            <div class="concept-card">
+                <h4>Convoy:</h4>
+                <p>A set of vector instructions that can potentially execute together in the same chime (time unit).</p>
+                <ul>
+                    <li>Instructions in a convoy have no structural hazards (enough functional units)</li>
+                    <li>May have data dependencies but can use chaining</li>
+                </ul>
+
+                <h4>Chime:</h4>
+                <p>A unit of time approximately equal to the time required to execute one vector operation of length MVL.</p>
+                <ul>
+                    <li>Rough performance metric: Count chimes to estimate execution time</li>
+                    <li>Assumes fully pipelined functional units</li>
+                    <li>Formula: <strong>Chimes = Number of Convoys</strong></li>
+                </ul>
+            </div>
+
+            <h3>Example: Convoy Analysis</h3>
+            <div class="concept-card" style="background: #fff9e6;">
+                <h4>DAXPY Loop: Y = a × X + Y</h4>
+                <code>
+                Vector Code:<br>
+                1. V1 = Load X<br>
+                2. V2 = V1 × scalar(a)<br>
+                3. V3 = Load Y<br>
+                4. V4 = V2 + V3<br>
+                5. Store V4 to Y
+                </code>
+
+                <p><strong>Convoy Formation:</strong></p>
+                <ul>
+                    <li><strong>Convoy 1:</strong> Instructions 1, 3 (independent loads)</li>
+                    <li><strong>Convoy 2:</strong> Instruction 2 (depends on Load X via chaining)</li>
+                    <li><strong>Convoy 3:</strong> Instruction 4 (depends on multiply and Load Y)</li>
+                    <li><strong>Convoy 4:</strong> Instruction 5 (depends on add)</li>
+                </ul>
+
+                <p><strong>Total Time: 4 Chimes</strong> (assuming perfect chaining and no memory conflicts)</p>
+            </div>
+
+            <div class="warning">
+                <strong>⚠️ Important:</strong> Convoy analysis assumes:
+                <ul>
+                    <li>Sufficient functional units (no structural hazards)</li>
+                    <li>Perfect memory bandwidth</li>
+                    <li>Effective chaining implementation</li>
+                </ul>
+                Real performance may differ due to memory bottlenecks, bank conflicts, or limited functional units.
+            </div>
+
+            <h3>Strip Mining</h3>
+            <div class="concept-card">
+                <p><strong>Problem:</strong> What if the loop has more iterations than MVL?</p>
+                
+                <p><strong>Solution: Strip Mining</strong> - Break the loop into chunks of size MVL</p>
+
+                <h4>Original Loop:</h4>
+                <code>for (i = 0; i < n; i++)<br>
+                &nbsp;&nbsp;Y[i] = a * X[i] + Y[i];</code>
+
+                <h4>Strip-Mined Version:</h4>
+                <code>for (i = 0; i < n; i += MVL) {<br>
+                &nbsp;&nbsp;vl = min(MVL, n - i);  // Set vector length<br>
+                &nbsp;&nbsp;V1 = Load X[i:i+vl];<br>
+                &nbsp;&nbsp;V2 = V1 × a;<br>
+                &nbsp;&nbsp;V3 = Load Y[i:i+vl];<br>
+                &nbsp;&nbsp;V4 = V2 + V3;<br>
+                &nbsp;&nbsp;Store Y[i:i+vl], V4;<br>
+                }</code>
+
+                <div class="key-point">
+                    <strong>💡 Key Point:</strong> Strip mining is typically done automatically by vectorizing compilers. The last iteration may process fewer than MVL elements using the Vector Length Register.
+                </div>
+            </div>
+        </section>
+
+        <!-- Core Concepts: Memory Access Patterns -->
+        <section id="memory-access" class="section">
+            <h2>💾 Memory Access Patterns</h2>
+
+            <h3>Overview of Access Patterns</h3>
+            <div class="concept-card">
+                <p>Vector processors support three main memory access patterns, each with different performance characteristics:</p>
+                <ol>
+                    <li><strong>Unit Stride:</strong> Consecutive memory locations</li>
+                    <li><strong>Non-Unit Stride (Strided):</strong> Regular spacing between elements</li>
+                    <li><strong>Indexed (Gather/Scatter):</strong> Irregular, arbitrary locations</li>
+                </ol>
+            </div>
+
+            <h3>1. Unit Stride Access</h3>
+            <div class="concept-card">
+                <p><strong>Definition:</strong> Vector elements are stored in consecutive memory locations (stride = 1)</p>
+                
+                <p><strong>Example:</strong></p>
+                <code>for (i = 0; i < n; i++)<br>
+                &nbsp;&nbsp;A[i] = B[i] + C[i];</code>
+                
+                <p><strong>Memory Layout:</strong></p>
+                <code>B: [B[0]][B[1]][B[2]][B[3]]... consecutive addresses</code>
+
+                <div class="key-point">
+                    <strong>💡 Advantages:</strong>
+                    <ul>
+                        <li>Best cache utilization (spatial locality)</li>
+                        <li>Maximum memory bandwidth utilization</li>
+                        <li>Simplest hardware implementation</li>
+                        <li>Lowest access time per element</li>
+                    </ul>
+                </div>
+
+                <div class="performance-note">
+                    <strong>⚡ Performance:</strong> Most efficient pattern. Can typically achieve 1 element loaded per cycle after initial latency.
+                </div>
+            </div>
+
+            <h3>2. Non-Unit Stride (Strided) Access</h3>
+            <div class="concept-card">
+                <p><strong>Definition:</strong> Vector elements are separated by a constant distance (stride > 1) in memory</p>
+                
+                <p><strong>Example:</strong> Accessing a column of a row-major matrix</p>
+                <code>// Column access in row-major 2D array<br>
+                for (i = 0; i < rows; i++)<br>
+                &nbsp;&nbsp;sum += Matrix[i][col];  // Stride = row_width</code>
+                
+                <p><strong>Memory Layout:</strong></p>
+                <code>Matrix column: [M[0][col]]...skip...[M[1][col]]...skip...[M[2][col]]</code>
+
+                <div class="warning">
+                    <strong>⚠️ Challenges:</strong>
+                    <ul>
+                        <li>Reduced cache efficiency</li>
+                        <li>Potential memory bank conflicts</li>
+                        <li>Lower bandwidth utilization</li>
+                        <li>Performance depends on stride value</li>
+                    </ul>
+                </div>
+
+                <p><strong>Performance Impact:</strong></p>
+                <ul>
+                    <li>Small strides (2-4): Moderate performance loss (20-40%)</li>
+                    <li>Large strides: Can approach indexed access performance</li>
+                    <li>Power-of-2 strides: Worst case due to bank conflicts</li>
+                </ul>
+            </div>
+
+            <h3>3. Indexed (Gather/Scatter) Access</h3>
+            <div class="concept-card">
+                <p><strong>Definition:</strong> Vector elements are at arbitrary memory locations specified by an index vector</p>
+                
+                <p><strong>Gather Example:</strong> Read from scattered locations</p>
+                <code>for (i = 0; i < n; i++)<br>
+                &nbsp;&nbsp;A[i] = B[Index[i]];  // Indirect addressing</code>
+
+                <p><strong>Scatter Example:</strong> Write to scattered locations</p>
+                <code>for (i = 0; i < n; i++)<br>
+                &nbsp;&nbsp;B[Index[i]] = A[i];  // Indirect addressing</code>
+
+                <div class="warning">
+                    <strong>⚠️ Performance Challenges:</strong>
+                    <ul>
+                        <li>Poorest cache utilization (no spatial locality)</li>
+                        <li>Each element may require separate memory transaction</li>
+                        <li>Cannot predict or prefetch effectively</li>
+                        <li>Slowest of all access patterns</li>
+                        <li>Can be 5-10× slower than unit stride</li>
+                    </ul>
+                </div>
+
+                <div class="key-point">
+                    <strong>💡 When Necessary:</strong>
+                    <ul>
+                        <li>Sparse matrix operations</li>
+                        <li>Histogram updates</li>
+                        <li>Graph algorithms</li>
+                        <li>Indirect addressing in scientific codes</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>Access Pattern Comparison</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Pattern</th>
+                        <th>Cache Efficiency</th>
+                        <th>Bandwidth Utilization</th>
+                        <th>Typical Slowdown vs Unit Stride</th>
+                        <th>Common Use Cases</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Unit Stride</strong></td>
+                        <td>Excellent</td>
+                        <td>Maximum</td>
+                        <td>1× (baseline)</td>
+                        <td>Array operations, consecutive data</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Constant Stride</strong></td>
+                        <td>Moderate</td>
+                        <td>Fair to Good</td>
+                        <td>1.2-3×</td>
+                        <td>Matrix columns, structured access</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Indexed (Gather/Scatter)</strong></td>
+                        <td>Poor</td>
+                        <td>Low</td>
+                        <td>5-10×</td>
+                        <td>Sparse matrices, indirect addressing</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Memory Bank Conflicts</h3>
+            <div class="concept-card">
+                <p><strong>Problem:</strong> Vector memory systems are typically organized into multiple banks to provide high bandwidth. When multiple elements of a vector map to the same bank, a <em>bank conflict</em> occurs.</p>
+
+                <p><strong>Causes:</strong></p>
+                <ul>
+                    <li>Power-of-2 strides in power-of-2 number of banks</li>
+                    <li>Example: 8 banks, stride = 8 → All elements hit bank 0!</li>
+                </ul>
+
+                <p><strong>Solutions:</strong></p>
+                <ul>
+                    <li>Use prime numbers of banks or complex interleaving schemes</li>
+                    <li>Software: Restructure data layout or use padding</li>
+                    <li>Hardware: Banking schemes that avoid systematic conflicts</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Core Concepts: Performance Analysis -->
+        <section id="performance" class="section">
+            <h2>📈 Performance Analysis</h2>
+
+            <h3>Vector Performance Metrics</h3>
+            <div class="concept-card">
+                <p><strong>Key Metrics:</strong></p>
+                <ul>
+                    <li><strong>Peak Performance:</strong> Maximum FLOPS/s achievable</li>
+                    <li><strong>Sustained Performance:</strong> Actual achieved performance on real codes</li>
+                    <li><strong>Vector Speedup:</strong> Performance improvement vs scalar execution</li>
+                    <li><strong>Efficiency:</strong> (Sustained Performance / Peak Performance) × 100%</li>
+                </ul>
+            </div>
+
+            <h3>Calculating Vector Execution Time</h3>
+            <div class="concept-card">
+                <p><strong>Basic Formula:</strong></p>
+                <code>Execution Time = T_startup + (VL / Throughput)</code>
+
+                <p><strong>Where:</strong></p>
+                <ul>
+                    <li><strong>T_startup:</strong> Latency to first result (pipeline fill time)</li>
+                    <li><strong>VL:</strong> Vector length (number of elements)</li>
+                    <li><strong>Throughput:</strong> Elements processed per cycle (typically 1 for pipelined units)</li>
+                </ul>
+
+                <h4>Example Calculation:</h4>
+                <p>Given: T_startup = 6 cycles, VL = 64, Throughput = 1 element/cycle</p>
+                <code>Time = 6 + 64 = 70 cycles</code>
+                <p>Vs scalar: 64 × (1 load + 1 operation) = 128+ cycles</p>
+            </div>
+
+            <h3>Vector Speedup</h3>
+            <div class="concept-card">
+                <p><strong>Speedup Formula:</strong></p>
+                <code>Speedup = Scalar Execution Time / Vector Execution Time</code>
+
+                <h4>Factors Affecting Speedup:</h4>
+                <ul>
+                    <li><strong>Vector Length:</strong> Longer vectors → better speedup (amortize startup cost)</li>
+                    <li><strong>Memory Access Pattern:</strong> Unit stride → best speedup</li>
+                    <li><strong>Loop Dependencies:</strong> Independent operations → better vectorization</li>
+                    <li><strong>Chaining Effectiveness:</strong> Good chaining → higher speedup</li>
+                    <li><strong>Functional Unit Availability:</strong> Enough FUs → avoid stalls</li>
+                </ul>
+            </div>
+
+            <h3>Performance Example: DAXPY</h3>
+            <div class="concept-card" style="background: #fff9e6;">
+                <h4>Operation: Y = a × X + Y</h4>
+                <p><strong>Vector Length:</strong> 64 elements</p>
+                <p><strong>Assumptions:</strong> Perfect chaining, no memory conflicts</p>
+
+                <h4>Scalar Version:</h4>
+                <ul>
+                    <li>Per iteration: 2 loads + 1 multiply + 1 add + 1 store = 5 operations</li>
+                    <li>Total: 64 iterations × 5 ops = 320 operations</li>
+                    <li>Plus loop overhead: ~384 cycles</li>
+                </ul>
+
+                <h4>Vector Version:</h4>
+                <ul>
+                    <li>Load X: 6 (startup) + 64 = 70 cycles</li>
+                    <li>Multiply: 7 (startup) + 64 = 71 cycles (chained with load)</li>
+                    <li>Load Y: 6 + 64 = 70 cycles (parallel with multiply)</li>
+                    <li>Add: 6 + 64 = 70 cycles (chained with multiply & load Y)</li>
+                    <li>Store: 6 + 64 = 70 cycles (chained with add)</li>
+                    <li><strong>With chaining: ~150 cycles total</strong></li>
+                </ul>
+
+                <p><strong>Speedup: 384 / 150 ≈ 2.5×</strong></p>
+
+                <div class="key-point">
+                    <strong>💡 Note:</strong> Real speedup depends on memory bandwidth, cache behavior, and actual hardware parameters.
+                </div>
+            </div>
+
+            <h3>Amdahl's Law for Vector Processors</h3>
+            <div class="concept-card">
+                <p><strong>Principle:</strong> Overall speedup is limited by the fraction of code that cannot be vectorized.</p>
+
+                <p><strong>Formula:</strong></p>
+                <code>Speedup = 1 / (f_scalar + (f_vector / S_vector))</code>
+
+                <p><strong>Where:</strong></p>
+                <ul>
+                    <li><strong>f_scalar:</strong> Fraction of execution time that remains scalar</li>
+                    <li><strong>f_vector:</strong> Fraction that can be vectorized</li>
+                    <li><strong>S_vector:</strong> Speedup achieved on vectorized portion</li>
+                </ul>
+
+                <div class="warning">
+                    <strong>⚠️ Implication:</strong> Even 10% scalar code limits maximum speedup to 10×, regardless of how good vectorization is!
+                </div>
+            </div>
+
+            <h3>Performance Optimization Guidelines</h3>
+            <div class="key-point">
+                <strong>💡 Best Practices for Vector Performance:</strong>
+                <ol>
+                    <li><strong>Maximize Vector Length:</strong> Longer vectors amortize startup costs</li>
+                    <li><strong>Use Unit Stride:</strong> Whenever possible, organize data consecutively</li>
+                    <li><strong>Enable Chaining:</strong> Structure code to allow dependent operations to chain</li>
+                    <li><strong>Minimize Conditionals:</strong> Use vector masks instead of breaking vectors</li>
+                    <li><strong>Balance Memory & Compute:</strong> Ensure memory bandwidth supports compute rate</li>
+                    <li><strong>Avoid Bank Conflicts:</strong> Use appropriate data layouts and padding</li>
+                    <li><strong>Vectorize Outer Loops:</strong> When possible, for better data reuse</li>
+                    <li><strong>Use Compiler Directives:</strong> Help compiler identify vectorizable loops</li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- Core Concepts: Comparisons & Trade-offs -->
+        <section id="comparisons" class="section">
+            <h2>⚖️ Comparisons & Trade-offs</h2>
+
+            <h3>Vector Processors vs. Superscalar Processors</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Aspect</th>
+                        <th>Vector Processors</th>
+                        <th>Superscalar Processors</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Parallelism Type</strong></td>
+                        <td>Data-level (DLP)</td>
+                        <td>Instruction-level (ILP)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Control Complexity</strong></td>
+                        <td>Simple, explicit</td>
+                        <td>Complex (out-of-order, speculation)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Best For</strong></td>
+                        <td>Regular, predictable loops</td>
+                        <td>General-purpose, irregular code</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Energy Efficiency</strong></td>
+                        <td>High (simple control)</td>
+                        <td>Lower (complex scheduling)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Scalability</strong></td>
+                        <td>Excellent (increase VL)</td>
+                        <td>Limited (complexity grows quickly)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Programming Model</strong></td>
+                        <td>Requires vectorizable code</td>
+                        <td>Works with arbitrary code</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Memory Bandwidth</strong></td>
+                        <td>High demand, predictable</td>
+                        <td>Moderate, less predictable</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Vector Processors vs. Multimedia SIMD Extensions</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Feature</th>
+                        <th>Traditional Vector Processors</th>
+                        <th>Multimedia SIMD (SSE/AVX/NEON)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Vector Length</strong></td>
+                        <td>64-128+ elements (variable)</td>
+                        <td>2-16 elements (fixed)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Implementation</strong></td>
+                        <td>Dedicated vector architecture</td>
+                        <td>Extension to scalar processor</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Register Model</strong></td>
+                        <td>Large vector registers</td>
+                        <td>Small SIMD registers (128-512 bits)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Strip Mining</strong></td>
+                        <td>Hardware/implicit</td>
+                        <td>Explicit in software</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Gather/Scatter</strong></td>
+                        <td>Full hardware support</td>
+                        <td>Limited or recent addition</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Memory Access</strong></td>
+                        <td>Flexible patterns, full support</td>
+                        <td>Primarily aligned, contiguous</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Target Applications</strong></td>
+                        <td>HPC, scientific computing</td>
+                        <td>Multimedia, graphics, DSP</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Cost/Complexity</strong></td>
+                        <td>Higher (specialized hardware)</td>
+                        <td>Lower (incremental addition)</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Advantages of Vector Processors</h3>
+            <div class="key-point">
+                <strong>💡 Strengths:</strong>
+                <ul>
+                    <li><strong>High Performance:</strong> Excellent for data-parallel workloads</li>
+                    <li><strong>Energy Efficient:</strong> Low control overhead per operation</li>
+                    <li><strong>Predictable Performance:</strong> Easier to analyze and optimize</li>
+                    <li><strong>Scalable:</strong> Performance scales with vector length</li>
+                    <li><strong>Compiler Friendly:</strong> Vectorization is well-understood</li>
+                    <li><strong>Memory Efficiency:</strong> Bulk transfers utilize bandwidth effectively</li>
+                    <li><strong>Reduced Code Size:</strong> Fewer instructions for loops</li>
+                </ul>
+            </div>
+
+            <h3>Limitations of Vector Processors</h3>
+            <div class="warning">
+                <strong>⚠️ Weaknesses:</strong>
+                <ul>
+                    <li><strong>Limited Applicability:</strong> Requires vectorizable loops (no dependencies)</li>
+                    <li><strong>Conditional Code:</strong> If-statements and branches reduce effectiveness</li>
+                    <li><strong>Irregular Memory Access:</strong> Indexed/gather-scatter is slow</li>
+                    <li><strong>Short Vectors:</strong> Poor performance on short loops (startup cost dominates)</li>
+                    <li><strong>Memory Bandwidth:</strong> Can become bottleneck (compute-to-memory ratio)</li>
+                    <li><strong>Cost:</strong> Specialized hardware adds complexity and expense</li>
+                    <li><strong>Single Thread:</strong> Traditional vector processors are single-threaded</li>
+                    <li><strong>Programming Burden:</strong> May require code restructuring for vectorization</li>
+                </ul>
+            </div>
+
+            <h3>When to Use Vector Processing</h3>
+            <div class="concept-card">
+                <p><strong>Ideal Scenarios:</strong></p>
+                <ul>
+                    <li>Scientific simulations (CFD, weather, physics)</li>
+                    <li>Matrix operations (linear algebra, BLAS)</li>
+                    <li>Signal processing (DSP, filtering)</li>
+                    <li>Image/video processing (transformations, codecs)</li>
+                    <li>Financial modeling (Monte Carlo simulations)</li>
+                    <li>Machine learning inference (dot products, convolutions)</li>
+                </ul>
+
+                <p><strong>Poor Scenarios:</strong></p>
+                <ul>
+                    <li>Pointer-chasing data structures (linked lists, trees)</li>
+                    <li>Irregular control flow (many conditionals)</li>
+                    <li>Short loops (< 16-32 iterations)</li>
+                    <li>Code with complex dependencies between iterations</li>
+                    <li>Random memory access patterns</li>
+                </ul>
+            </div>
+
+            <h3>Evolution: Modern Vector Architectures</h3>
+            <div class="concept-card">
+                <p><strong>Contemporary Developments:</strong></p>
+                <ul>
+                    <li><strong>ARM SVE (Scalable Vector Extension):</strong> Variable-length vectors (128-2048 bits)</li>
+                    <li><strong>RISC-V Vector Extension:</strong> Flexible vector length architecture</li>
+                    <li><strong>Intel AVX-512:</strong> 512-bit SIMD (bridge between SIMD and traditional vectors)</li>
+                    <li><strong>GPU Computing:</strong> Massive SIMT (Single Instruction Multiple Thread) = vectors + threads</li>
+                    <li><strong>AI Accelerators:</strong> Specialized vector/matrix units for ML workloads</li>
+                </ul>
+
+                <div class="key-point">
+                    <strong>💡 Trend:</strong> Vector processing concepts are being integrated into mainstream processors through extensions and specialized accelerators, rather than as standalone architectures.
+                </div>
+            </div>
+        </section>
+
+        <!-- MCQ Bank Section -->
+        <section id="mcq" class="section">
+            <h2>✅ MCQ Bank (20 Questions)</h2>
+            <p><em>Mix of Easy (40%), Medium (40%), and Hard (20%) questions</em></p>
+
+            <!-- EASY QUESTIONS -->
+            <div class="mcq-question">
+                <h4>Q1. What is a vector processor?</h4>
+                <div class="mcq-options">
+                    <div class="mcq-option">A) A processor that executes one operation on one data element at a time</div>
+                    <div class="mcq-option">B) A processor where a single instruction operates on multiple data elements simultaneously</div>
+                    <div class="mcq-option">C) A processor that executes multiple threads in parallel</div>
+                    <div class="mcq-option">D) A processor that uses out-of-order execution</div>
+                </div>
+                <div class="correct-answer">
+                    <strong>✓ Correct Answer: B</strong>
+                    <div class="explanation">Vector processors apply single instructions to multiple data elements (vectors) simultaneously, achieving data-level parallelism.</div>
+                </div>
+            </div>
+
+            <div class="mcq-question">
+                <h4>Q2. What does MVL stand for in vector processor terminology?</h4>
+                <div class="mcq-options">
+                    <div class="mcq-option">A) Minimum Vector Load</div>
+                    <div class="mcq-option">B) Maximum Vector Length</div>
+                    <div class="mcq-option">C) Memory Vector Limit</div>
+                    <div class="mcq-option">D) Multiple Vector Lanes</div>
+                </div>
+                <div class="correct-answer">
+                    <strong>✓ Correct Answer: B</strong>
+                    <div class="explanation">MVL (Maximum Vector Length) is the maximum number of elements that can be stored in a vector register.</div>
+                </div>
+            </div>
+
+            <div class="mcq-question">
+                <h4>Q3. Which memory access pattern is MOST efficient for vector processors?</h4>
+                <div class="mcq-options">
+                    <div class="mcq-option">A) Indexed (gather/scatter)</div>
+                    <div class="mcq-option">B) Random access</div>
+                    <div class="mcq-option">C) Unit stride access</div>
+                    <div class="mcq-option">D) Non-unit stride with large stride values</div>
+                </div>
+                <div class="correct-answer">
+                    <strong>✓ Correct Answer: C</strong>
+                    <div class="explanation">Unit stride access (consecutive memory locations) provides the best cache utilization and memory bandwidth, making it the most efficient pattern.</div>
+                </div>
+            </div>
+
+            <div class="mcq-question">
+                <h4>Q4. What is the primary advantage of vector processing over scalar processing?</h4>
+                <div class="mcq-options">
+                    <div class="mcq-option">A) Better branch prediction</div>
+                    <div class="mcq-option">B) Reduced instruction fetch and decode overhead</div>
+                    <div class="mcq-option">C) Improved cache coherency</div>
+                    <div class="mcq-option">D) Lower memory latency</div>
+                </div>
+                <div class="correct-answer">
+                    <strong>✓ Correct Answer: B</strong>
+                    <div class="explanation">Vector instructions operate on multiple data elements with a single instruction fetch/decode, dramatically reducing control overhead compared to scalar loops.</div>
+                </div>
+            </div>
+
+            <div class="mcq-question">
+                <h4>Q5. What is the purpose of a vector mask register?</h4>
+                <div class="mcq-options">
+                    <div class="mcq-option">A) To store memory addresses</div>
+                    <div class="mcq-option">B) To enable conditional operations within vectors</div>
+                    <div class="mcq-option">C) To control pipeline stages</div>
+                    <div class="mcq-option">D) To manage cache coherence</div>
+                </div>
+                <div class="correct-answer">
+                    <strong>✓ Correct Answer: B</strong>
+                    <div class="explanation">Vector mask registers contain boolean values (one bit per element) that control which vector elements participate in an operation, enabling vectorization of conditional code.</div>
+                </div>
+            </div>
+
+            <div class="mcq-question">
+                <h4>Q6. Which type of parallelism do vector processors primarily exploit?</h4>
+                <div class="mcq-options">
+                    <div class="mcq-option">A) Thread-level parallelism (TLP)</div>
+                    <div class="mcq-option">B) Instruction-level parallelism (ILP)</div>
+                    <div class="mcq-option">C) Data-level parallelism (DLP)</div>
+                    <div class="mcq-option">D) Task-level parallelism</div>
+                </div>
+                <div class="correct-answer">
+                    <strong>✓ Correct Answer: C</strong>
+                    <div class="explanation">Vector processors exploit data-level parallelism (DLP) by applying the same operation to multiple data elements simultaneously.</div>
+                </div>
+            </div>
+
+            <div class="mcq-question">
+                <h4>Q7. What is strip mining in vector processing?</h4>
+                <div class="mcq-options">
+                    <div class="mcq-option">A) Removing unnecessary vector operations</div>
+                    <div class="mcq-option">B) Breaking loops into chunks that fit within maximum vector length</div>
+                    <div class="mcq-option">C) Optimizing memory bank access</div>
+                    <div class="mcq-option">D) Reducing vector startup time</div>
+                </div>
+                <div class="correct-answer">
+                    <strong>✓ Correct Answer: B</strong>
+                    <div class="explanation">Strip mining divides loops with iteration counts larger than MVL into smaller chunks that can be processed by the vector hardware.</div>
+                </div>
+            </div>
+
+            <div class="mcq-question">
+                <h4>Q8. What are vector functional units typically designed as?</h4>
+                <div class="mcq-options">
+                    <div class="mcq-option">A) Non-pipelined sequential processors</div>
+                    <div class="mcq-option">B) Deeply pipelined units</div>
+                    <div class="mcq-option">C) Out-of-order execution engines</div>
+                    <div class="mcq-option">D) Multi-threaded processors</div>
+                </div>
+                <div class="correct-answer">
+                    <strong>✓ Correct Answer: B</strong>
+                    <div class="explanation">Vector functional units are deeply pipelined (typically 6-8 stages) to achieve high throughput, producing one result per cycle after the pipeline fills.</div>
+                </div>
+            </div>
+
+            <!-- MEDIUM QUESTIONS -->
+            <div class="mcq-question">
+                <h4>Q9. What is vector chaining?</h4>
+                <div class="mcq-options">
+                    <div class="mcq-option">A) Linking multiple vector processors together</div>
+                    <div class="mcq-option">B) Allowing a vector operation to start as soon as individual elements become available from a previous operation</div>
+                    <div class="mcq-option">C) Storing vectors in linked list format</div>
+                    <div class="mcq-option">D) Combining multiple vector instructions into one</div>
+                </div>
+                <div class="correct-answer">
+                    <strong>✓ Correct Answer: B</strong>
+                    <div class="explanation">Chaining enables dependent vector operations to overlap by starting as soon as the first elements are available, rather than waiting for the complete vector to be computed.</div>
+                </div>
+            </div>
+
+            <div class="mcq-question">
+                <h4>Q10. What is a "chime" in vector processor performance analysis?</h4>
+                <div class="mcq-options">
+                    <div class="mcq-option">A) The time to fetch one instruction</div>
+                    <div class="mcq-option">B) A unit of time roughly equal to executing one vector operation of length MVL</div>
+                    <div class="mcq-option">C) The latency of a single functional unit</div>
+                    <div class="mcq-option">D) The clock cycle period</div>
+                </div>
+                <div class="correct-answer">
+                    <strong>✓ Correct Answer: B</strong>
+                    <div class="explanation">A chime is an approximate performance metric representing the time to complete one vector operation at maximum vector length, assuming pipelined execution.</div>
+                </div>
+            </div>
+
+            <div class="mcq-question">
+                <h4>Q11. What happens during gather operations in vector processors?</h4>
+                <div class="mcq-options">
+                    <div class="mcq-option">A) Vector elements are written to consecutive memory locations</div>
+                    <div class="mcq-option">B) Vector elements are read from scattered memory locations specified by an index vector</div>
+                    <div class="mcq-option">C) Multiple vectors are combined into one</div>
+                    <div class="mcq-option">D) Vector registers are merged</div>
+                </div>
+                <div class="correct-answer">
+                    <strong>✓ Correct Answer: B</strong>
+                    <div class="explanation">Gather operations read data from arbitrary (scattered) memory locations specified by indices, enabling indirect addressing in vector code.</div>
+                </div>
+            </div>
+
+            <div class="mcq-question">
+                <h4>Q12. Why are power-of-2 strides problematic in vector memory access?</h4>
+                <div class="mcq-options">
+                    <div class="mcq-option">A) They cause excessive cache misses</div>
+                    <div class="mcq-option">B) They can cause memory bank conflicts when the number of banks is also a power of 2</div>
+                    <div class="mcq-option">C) They are not supported by hardware</div>
+                    <div class="mcq-option">D) They require more energy</div>
+                </div>
+                <div class="correct-answer">
+                    <strong>✓ Correct Answer: B</strong>
+                    <div class="explanation">Power-of-2 strides in systems with power-of-2 memory banks cause systematic bank conflicts where all elements map to the same bank, severely degrading performance.</div>
+                </div>
+            </div>
+
+            <div class="mcq-question">
+                <h4>Q13. What is a convoy in vector execution?</h4>
+                <div class="mcq-options">
+                    <div class="mcq-option">A) A group of vector processors working together</div>
+                    <div class="mcq-option">B) A set of vector instructions that can execute together in one chime</div>
+                    <div class="mcq-option">C) A pipeline stage in the functional unit</div>
+                    <div class="mcq-option">D) A memory access pattern</div>
+                </div>
+                <div class="correct-answer">
+                    <strong>✓ Correct Answer: B</strong>
+                    <div class="explanation">A convoy is a set of vector instructions that can potentially execute in parallel (same chime) without structural hazards, possibly using chaining for data dependencies.</div>
+                </div>
+            </div>
+
+            <div class="mcq-question">
+                <h4>Q14. Compared to multimedia SIMD extensions (like SSE/AVX), traditional vector processors typically have:</h4>
+                <div class="mcq-options">
+                    <div class="mcq-option">A) Shorter vector lengths</div>
+                    <div class="mcq-option">B) Fixed vector lengths only</div>
+                    <div class="mcq-option">C) Much longer and often variable vector lengths</div>
+                    <div class="mcq-option">D) No support for floating-point operations</div>
+                </div>
+                <div class="correct-answer">
+                    <strong>✓ Correct Answer: C</strong>
+                    <div class="explanation">Traditional vector processors support 64-128+ elements (variable), while multimedia SIMD typically handles only 2-16 elements (fixed), making vectors much longer.</div>
+                </div>
+            </div>
+
+            <div class="mcq-question">
+                <h4>Q15. What is the main purpose of the Vector Length Register (VLR)?</h4>
+                <div class="mcq-options">
+                    <div class="mcq-option">A) To store the maximum vector length of the architecture</div>
+                    <div class="mcq-option">B) To specify the actual number of elements to process in vector operations</div>
+                    <div class="mcq-option">C) To count the number of vector registers</div>
+                    <div class="mcq-option">D) To track vector instruction latencies</div>
+                </div>
+                <div class="correct-answer">
+                    <strong>✓ Correct Answer: B</strong>
+                    <div class="explanation">The VLR specifies how many elements participate in vector operations, allowing vectors shorter than MVL (crucial for handling loop remainders).</div>
+                </div>
+            </div>
+
+            <div class="mcq-question">
+                <h4>Q16. Which of the following loops is LEAST suitable for vectorization?</h4>
+                <div class="mcq-options">
+                    <div class="mcq-option">A) for(i=0; i<n; i++) C[i] = A[i] + B[i];</div>
+                    <div class="mcq-option">B) for(i=0; i<n; i++) sum += A[i];</div>
+                    <div class="mcq-option">C) for(i=1; i<n; i++) A[i] = A[i-1] + B[i];</div>
+                    <div class="mcq-option">D) for(i=0; i<n; i++) A[i] = A[i] * scalar;</div>
+                </div>
+                <div class="correct-answer">
+                    <strong>✓ Correct Answer: C</strong>
+                    <div class="explanation">Option C has a loop-carried dependency (A[i] depends on A[i-1]), preventing vectorization since each iteration depends on the previous one.</div>
+                </div>
+            </div>
+
+            <!-- HARD QUESTIONS -->
+            <div class="mcq-question">
+                <h4>Q17. In a vector processor with startup time = 12 cycles and throughput = 1 element/cycle, what is the execution time for a vector operation with VL = 64?</h4>
+                <div class="mcq-options">
+                    <div class="mcq-option">A) 64 cycles</div>
+                    <div class="mcq-option">B) 76 cycles</div>
+                    <div class="mcq-option">C) 12 cycles</div>
+                    <div class="mcq-option">D) 128 cycles</div>
+                </div>
+                <div class="correct-answer">
+                    <strong>✓ Correct Answer: B</strong>
+                    <div class="explanation">Execution time = Startup + VL = 12 + 64 = 76 cycles. The startup fills the pipeline, then 64 elements are processed at 1 per cycle.</div>
+                </div>
+            </div>
+
+            <div class="mcq-question">
+                <h4>Q18. According to Amdahl's Law, if 15% of a program cannot be vectorized and the vectorized portion achieves 8× speedup, what is the overall speedup?</h4>
+                <div class="mcq-options">
+                    <div class="mcq-option">A) 8.0×</div>
+                    <div class="mcq-option">B) 6.8×</div>
+                    <div class="mcq-option">C) 3.9×</div>
+                    <div class="mcq-option">D) 5.3×</div>
+                </div>
+                <div class="correct-answer">
+                    <strong>✓ Correct Answer: C</strong>
+                    <div class="explanation">Speedup = 1 / (0.15 + 0.85/8) = 1 / (0.15 + 0.106) = 1 / 0.256 ≈ 3.9×. The 15% scalar portion limits maximum speedup.</div>
+                </div>
+            </div>
+
+            <div class="mcq-question">
+                <h4>Q19. Which statement about vector chaining is FALSE?</h4>
+                <div class="mcq-options">
+                    <div class="mcq-option">A) It reduces overall execution time by overlapping dependent operations</div>
+                    <div class="mcq-option">B) It allows a dependent operation to start before the previous operation completes</div>
+                    <div class="mcq-option">C) It eliminates all data hazards between vector instructions</div>
+                    <div class="mcq-option">D) It requires forwarding paths between functional units</div>
+                </div>
+                <div class="correct-answer">
+                    <strong>✓ Correct Answer: C</strong>
+                    <div class="explanation">Chaining does NOT eliminate data hazards—it handles them efficiently by forwarding results element-by-element. The hazards still exist but are managed through pipelining.</div>
+                </div>
+            </div>
+
+            <div class="mcq-question">
+                <h4>Q20. What is the PRIMARY reason indexed (gather/scatter) memory access is slow in vector processors?</h4>
+                <div class="mcq-options">
+                    <div class="mcq-option">A) It requires more vector registers</div>
+                    <div class="mcq-option">B) Each element may require a separate memory transaction with no spatial locality</div>
+                    <div class="mcq-option">C) It cannot be pipelined</div>
+                    <div class="mcq-option">D) The index calculations are too complex</div>
+                </div>
+                <div class="correct-answer">
+                    <strong>✓ Correct Answer: B</strong>
+                    <div class="explanation">Indexed access lacks spatial locality—each element may hit different cache lines or memory banks, requiring separate transactions and poor cache utilization, resulting in 5-10× slowdown vs unit stride.</div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Expected Questions Section -->
+        <section id="expected-questions" class="section">
+            <h2>❓ Expected Questions (12 Q&A)</h2>
+            <p><em>Likely exam questions with model answers</em></p>
+
+            <div class="qa-item">
+                <div class="qa-question">Q1. Define vector processing and explain its main advantages over scalar processing.</div>
+                <div class="qa-answer">
+                    <strong>Definition:</strong> Vector processing is a computing paradigm where a single instruction operates on multiple data elements (vectors) simultaneously, rather than one element at a time.
+                    <br><br>
+                    <strong>Main Advantages:</strong>
+                    <ul>
+                        <li><strong>Reduced Instruction Overhead:</strong> One instruction fetch/decode for multiple data operations</li>
+                        <li><strong>High Performance:</strong> Exploits data-level parallelism effectively</li>
+                        <li><strong>Energy Efficiency:</strong> Simpler control logic reduces power consumption</li>
+                        <li><strong>Memory Bandwidth:</strong> Bulk data transfers utilize memory efficiently</li>
+                        <li><strong>Compact Code:</strong> Fewer instructions needed for loops</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="qa-item">
+                <div class="qa-question">Q2. Describe the major components of a vector processor architecture.</div>
+                <div class="qa-answer">
+                    A vector processor consists of:
+                    <ul>
+                        <li><strong>Vector Registers:</strong> Large registers (64-128 elements) that hold vector operands and results</li>
+                        <li><strong>Vector Functional Units:</strong> Deeply pipelined units for arithmetic operations (FP add/multiply, integer ops, logical ops)</li>
+                        <li><strong>Vector Load-Store Unit:</strong> Handles data movement between memory and vector registers, supporting various access patterns</li>
+                        <li><strong>Scalar Processor:</strong> Manages control flow, loop control, and scalar computations</li>
+                        <li><strong>Vector Length Register (VLR):</strong> Specifies number of active elements in operations</li>
+                        <li><strong>Vector Mask Register:</strong> Enables conditional execution within vectors</li>
+                        <li><strong>Memory System:</strong> High-bandwidth memory with multiple banks for parallel access</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="qa-item">
+                <div class="qa-question">Q3. Explain vector chaining and discuss its impact on performance.</div>
+                <div class="qa-answer">
+                    <strong>Vector Chaining:</strong> A technique that allows a dependent vector operation to begin as soon as individual elements from a previous operation become available, rather than waiting for the complete vector.
+                    <br><br>
+                    <strong>Example:</strong> V1 = V2 + V3; V4 = V1 × V5<br>
+                    Without chaining: Must wait for all elements of V1 to complete<br>
+                    With chaining: Start multiplying each element of V1 as it becomes ready
+                    <br><br>
+                    <strong>Performance Impact:</strong>
+                    <ul>
+                        <li>Reduces execution time by overlapping dependent operations</li>
+                        <li>Improves functional unit utilization</li>
+                        <li>Critical for achieving high performance on scientific codes</li>
+                        <li>Can reduce total execution time from N chimes to fewer chimes by allowing pipelining of dependencies</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="qa-item">
+                <div class="qa-question">Q4. Compare and contrast the three memory access patterns in vector processors: unit stride, strided, and indexed.</div>
+                <div class="qa-answer">
+                    <strong>1. Unit Stride (stride = 1):</strong>
+                    <ul>
+                        <li>Elements in consecutive memory locations</li>
+                        <li>Best cache utilization and spatial locality</li>
+                        <li>Highest performance (baseline)</li>
+                        <li>Example: Processing consecutive array elements</li>
+                    </ul>
+                    <strong>2. Strided (constant stride > 1):</strong>
+                    <ul>
+                        <li>Elements separated by constant distance</li>
+                        <li>Moderate cache efficiency</li>
+                        <li>1.2-3× slower than unit stride</li>
+                        <li>Example: Accessing matrix columns in row-major layout</li>
+                        <li>Power-of-2 strides can cause bank conflicts</li>
+                    </ul>
+                    <strong>3. Indexed (Gather/Scatter):</strong>
+                    <ul>
+                        <li>Elements at arbitrary locations specified by index vector</li>
+                        <li>Poor cache utilization (no spatial locality)</li>
+                        <li>5-10× slower than unit stride</li>
+                        <li>Example: Sparse matrix operations, indirect addressing</li>
+                        <li>Each element may require separate memory transaction</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="qa-item">
+                <div class="qa-question">Q5. What is strip mining? Why is it necessary in vector processing?</div>
+                <div class="qa-answer">
+                    <strong>Strip Mining:</strong> A compiler technique that breaks loops with trip counts larger than the Maximum Vector Length (MVL) into smaller chunks that fit within MVL.
+                    <br><br>
+                    <strong>Why Necessary:</strong>
+                    <ul>
+                        <li>Vector registers have finite length (MVL)</li>
+                        <li>Loops often have more iterations than MVL can handle at once</li>
+                        <li>Must process data in multiple "strips" of size ≤ MVL</li>
+                        <li>Last iteration may have fewer elements, handled by Vector Length Register</li>
+                    </ul>
+                    <strong>Example:</strong> Loop with 200 iterations, MVL = 64<br>
+                    → Create outer loop with iterations: 64, 64, 64, 8 elements
+                    <br><br>
+                    Strip mining is typically performed automatically by vectorizing compilers.
+                </div>
+            </div>
+
+            <div class="qa-item">
+                <div class="qa-question">Q6. Explain the concept of convoys and chimes in vector performance analysis.</div>
+                <div class="qa-answer">
+                    <strong>Convoy:</strong> A set of vector instructions that can potentially execute together in one chime. Instructions in a convoy have no structural hazards (sufficient functional units available) and may use chaining to handle data dependencies.
+                    <br><br>
+                    <strong>Chime:</strong> A unit of time approximately equal to the time required to execute one vector operation of length MVL. Used as a rough performance metric.
+                    <br><br>
+                    <strong>Usage:</strong>
+                    <ul>
+                        <li>Count convoys to estimate execution time</li>
+                        <li>Number of chimes ≈ Number of convoys</li>
+                        <li>Assumes fully pipelined functional units and effective chaining</li>
+                    </ul>
+                    <strong>Example DAXPY (Y = a×X + Y):</strong><br>
+                    Load X, Load Y → Convoy 1<br>
+                    Multiply → Convoy 2 (chained with Load X)<br>
+                    Add → Convoy 3 (chained with multiply and Load Y)<br>
+                    Store → Convoy 4<br>
+                    Total: 4 chimes
+                </div>
+            </div>
+
+            <div class="qa-item">
+                <div class="qa-question">Q7. Discuss the role and importance of the vector mask register.</div>
+                <div class="qa-answer">
+                    <strong>Vector Mask Register:</strong> A special register containing one bit per vector element that controls which elements participate in vector operations.
+                    <br><br>
+                    <strong>Functionality:</strong>
+                    <ul>
+                        <li>Bit = 1: Element participates in operation</li>
+                        <li>Bit = 0: Element is skipped (no operation performed)</li>
+                    </ul>
+                    <strong>Importance:</strong>
+                    <ul>
+                        <li><strong>Conditional Execution:</strong> Enables vectorization of if-statements within loops</li>
+                        <li><strong>Maintains Vectorization:</strong> Avoids breaking vector operations due to conditionals</li>
+                        <li><strong>Example:</strong> <code>if (x[i] > 0) y[i] = x[i];</code> can be vectorized using masks</li>
+                        <li><strong>Performance:</strong> Allows SIMD execution of conditionals without branching</li>
+                    </ul>
+                    Without mask registers, conditional code would force scalar execution or complex control flow, severely limiting vectorization opportunities.
+                </div>
+            </div>
+
+            <div class="qa-item">
+                <div class="qa-question">Q8. Compare vector processors with superscalar processors in terms of architecture and applicability.</div>
+                <div class="qa-answer">
+                    <strong>Vector Processors:</strong>
+                    <ul>
+                        <li><strong>Parallelism:</strong> Data-level (DLP) - same operation on multiple data</li>
+                        <li><strong>Control:</strong> Simple, explicit control logic</li>
+                        <li><strong>Best For:</strong> Regular loops, predictable data patterns (scientific computing)</li>
+                        <li><strong>Energy:</strong> High efficiency (low control overhead)</li>
+                        <li><strong>Scalability:</strong> Excellent (increase vector length)</li>
+                    </ul>
+                    <strong>Superscalar Processors:</strong>
+                    <ul>
+                        <li><strong>Parallelism:</strong> Instruction-level (ILP) - multiple different instructions</li>
+                        <li><strong>Control:</strong> Complex (out-of-order, speculation, branch prediction)</li>
+                        <li><strong>Best For:</strong> General-purpose code, irregular control flow</li>
+                        <li><strong>Energy:</strong> Lower efficiency (complex scheduling hardware)</li>
+                        <li><strong>Scalability:</strong> Limited (complexity grows quickly)</li>
+                    </ul>
+                    <strong>Trade-off:</strong> Vector processors excel at specialized parallel workloads; superscalar processors handle diverse general-purpose code better.
+                </div>
+            </div>
+
+            <div class="qa-item">
+                <div class="qa-question">Q9. What factors limit the performance and applicability of vector processors?</div>
+                <div class="qa-answer">
+                    <strong>Performance Limitations:</strong>
+                    <ul>
+                        <li><strong>Startup Overhead:</strong> Pipeline fill time dominates for short vectors</li>
+                        <li><strong>Memory Bandwidth:</strong> Can become bottleneck if compute rate exceeds memory rate</li>
+                        <li><strong>Bank Conflicts:</strong> Strided access with power-of-2 strides reduces throughput</li>
+                        <li><strong>Structural Hazards:</strong> Limited number of functional units can cause stalls</li>
+                    </ul>
+                    <strong>Applicability Limitations:</strong>
+                    <ul>
+                        <li><strong>Loop Dependencies:</strong> Loop-carried dependencies prevent vectorization</li>
+                        <li><strong>Irregular Control:</strong> Many conditionals and branches reduce effectiveness</li>
+                        <li><strong>Irregular Memory Access:</strong> Indexed/scatter-gather is very slow</li>
+                        <li><strong>Short Loops:</strong> Loops with < 16-32 iterations don't amortize startup cost</li>
+                        <li><strong>Data Structures:</strong> Pointer-chasing (linked lists, trees) cannot be vectorized</li>
+                        <li><strong>Amdahl's Law:</strong> Non-vectorizable portions limit overall speedup</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="qa-item">
+                <div class="qa-question">Q10. Explain how vector execution time is calculated and provide an example.</div>
+                <div class="qa-answer">
+                    <strong>Formula:</strong><br>
+                    <code>Execution Time = T_startup + (VL - 1) / Throughput</code>
+                    <br><br>
+                    Or simplified (when throughput = 1 element/cycle):<br>
+                    <code>Execution Time = T_startup + VL</code>
+                    <br><br>
+                    <strong>Where:</strong>
+                    <ul>
+                        <li><strong>T_startup:</strong> Pipeline fill time (latency to first result)</li>
+                        <li><strong>VL:</strong> Vector length (number of elements)</li>
+                        <li><strong>Throughput:</strong> Elements processed per cycle (typically 1 for fully pipelined units)</li>
+                    </ul>
+                    <strong>Example:</strong><br>
+                    Vector add operation with:<br>
+                    - Startup time = 6 cycles<br>
+                    - VL = 64 elements<br>
+                    - Throughput = 1 element/cycle<br>
+                    <br>
+                    Execution Time = 6 + 64 = 70 cycles<br>
+                    <br>
+                    Scalar equivalent: 64 × (load + add + store) ≈ 192+ cycles<br>
+                    Speedup ≈ 2.7×
+                </div>
+            </div>
+
+            <div class="qa-item">
+                <div class="qa-question">Q11. Describe the differences between traditional vector processors and multimedia SIMD extensions.</div>
+                <div class="qa-answer">
+                    <strong>Traditional Vector Processors (e.g., Cray-1, NEC SX):</strong>
+                    <ul>
+                        <li>Vector length: 64-128+ elements (often variable)</li>
+                        <li>Dedicated vector architecture</li>
+                        <li>Full hardware support for all access patterns</li>
+                        <li>Strip mining handled by hardware/compiler automatically</li>
+                        <li>Target: HPC, scientific computing</li>
+                        <li>Higher cost and complexity</li>
+                    </ul>
+                    <strong>Multimedia SIMD Extensions (SSE, AVX, NEON):</strong>
+                    <ul>
+                        <li>Vector length: 2-16 elements (fixed)</li>
+                        <li>Extension to scalar processor</li>
+                        <li>Limited gather/scatter (recent addition)</li>
+                        <li>Strip mining explicit in software</li>
+                        <li>Target: Multimedia, graphics, DSP</li>
+                        <li>Lower cost (incremental addition)</li>
+                    </ul>
+                    <strong>Key Distinction:</strong> Traditional vectors are much longer and more flexible; SIMD extensions provide shorter, simpler vector operations integrated into general-purpose CPUs.
+                </div>
+            </div>
+
+            <div class="qa-item">
+                <div class="qa-question">Q12. What applications are best suited for vector processing, and why?</div>
+                <div class="qa-answer">
+                    <strong>Best Applications:</strong>
+                    <ul>
+                        <li><strong>Scientific Simulations:</strong> Weather modeling, CFD, molecular dynamics
+                            <br>→ Large regular loops with predictable data patterns</li>
+                        <li><strong>Linear Algebra:</strong> Matrix operations, BLAS libraries
+                            <br>→ Highly regular, data-parallel computations</li>
+                        <li><strong>Signal Processing:</strong> FFT, filtering, convolution
+                            <br>→ Operations on arrays of samples</li>
+                        <li><strong>Image/Video Processing:</strong> Transformations, encoding/decoding
+                            <br>→ Pixel operations are independent and regular</li>
+                        <li><strong>Financial Modeling:</strong> Monte Carlo simulations
+                            <br>→ Many independent trials with same computation</li>
+                        <li><strong>Machine Learning:</strong> Dot products, matrix multiplications
+                            <br>→ Core operations are highly vectorizable</li>
+                    </ul>
+                    <strong>Why Suitable:</strong>
+                    <ul>
+                        <li>Data-parallel operations (same operation on many data items)</li>
+                        <li>Regular memory access patterns (preferably unit stride)</li>
+                        <li>Long loops without dependencies</li>
+                        <li>Predictable control flow (few conditionals)</li>
+                        <li>High compute-to-memory ratio</li>
+                    </ul>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Quick Reference Cards Section -->
+        <section id="quick-reference" class="section">
+            <h2>📌 Quick Reference Cards</h2>
+            <div class="reference-cards">
+                
+                <div class="reference-card">
+                    <h4>Vector Processor Basics</h4>
+                    <ul>
+                        <li><strong>Concept:</strong> Single instruction, multiple data (SIMD)</li>
+                        <li><strong>MVL:</strong> Maximum Vector Length</li>
+                        <li><strong>VLR:</strong> Vector Length Register</li>
+                        <li><strong>Parallelism:</strong> Data-level (DLP)</li>
+                        <li><strong>Key Benefit:</strong> Reduced instruction overhead</li>
+                    </ul>
+                </div>
+
+                <div class="reference-card">
+                    <h4>Architecture Components</h4>
+                    <ul>
+                        <li>Vector Registers (64-128 elements)</li>
+                        <li>Vector Functional Units (pipelined)</li>
+                        <li>Vector Load-Store Unit</li>
+                        <li>Vector Mask Register</li>
+                        <li>Scalar Processor (control)</li>
+                    </ul>
+                </div>
+
+                <div class="reference-card">
+                    <h4>Memory Access Patterns</h4>
+                    <ul>
+                        <li><strong>Unit Stride:</strong> Best (consecutive)</li>
+                        <li><strong>Strided:</strong> Moderate (constant spacing)</li>
+                        <li><strong>Indexed:</strong> Worst (scattered, 5-10× slower)</li>
+                        <li><strong>Avoid:</strong> Power-of-2 strides (bank conflicts)</li>
+                    </ul>
+                </div>
+
+                <div class="reference-card">
+                    <h4>Key Techniques</h4>
+                    <ul>
+                        <li><strong>Chaining:</strong> Overlap dependent operations</li>
+                        <li><strong>Strip Mining:</strong> Break loops into MVL chunks</li>
+                        <li><strong>Masking:</strong> Conditional execution in vectors</li>
+                        <li><strong>Convoy:</strong> Instructions executing in one chime</li>
+                    </ul>
+                </div>
+
+                <div class="reference-card">
+                    <h4>Performance Metrics</h4>
+                    <ul>
+                        <li><strong>Chime:</strong> Time for one vector op at MVL</li>
+                        <li><strong>Exec Time:</strong> T_startup + VL</li>
+                        <li><strong>Speedup:</strong> T_scalar / T_vector</li>
+                        <li><strong>Efficiency:</strong> Sustained / Peak</li>
+                    </ul>
+                </div>
+
+                <div class="reference-card">
+                    <h4>Advantages</h4>
+                    <ul>
+                        <li>High performance for data-parallel code</li>
+                        <li>Energy efficient</li>
+                        <li>Predictable performance</li>
+                        <li>Compact code size</li>
+                        <li>Good memory bandwidth utilization</li>
+                    </ul>
+                </div>
+
+                <div class="reference-card">
+                    <h4>Limitations</h4>
+                    <ul>
+                        <li>Requires vectorizable loops</li>
+                        <li>Poor on irregular control flow</li>
+                        <li>Slow on short loops</li>
+                        <li>Loop dependencies prevent vectorization</li>
+                        <li>Indexed access is slow</li>
+                    </ul>
+                </div>
+
+                <div class="reference-card">
+                    <h4>Best Applications</h4>
+                    <ul>
+                        <li>Scientific simulations</li>
+                        <li>Matrix operations (BLAS)</li>
+                        <li>Signal processing (DSP)</li>
+                        <li>Image/video processing</li>
+                        <li>Machine learning kernels</li>
+                    </ul>
+                </div>
+
+                <div class="reference-card">
+                    <h4>Vector vs Superscalar</h4>
+                    <ul>
+                        <li><strong>Vector:</strong> DLP, simple control, regular code</li>
+                        <li><strong>Superscalar:</strong> ILP, complex control, general code</li>
+                        <li><strong>Trade-off:</strong> Specialization vs Generality</li>
+                    </ul>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Exam Checklist Section -->
+        <section id="checklist" class="section">
+            <h2>✔️ Interactive Exam Checklist</h2>
+            <div class="checklist">
+                <p><strong>Mark off topics as you master them:</strong></p>
+                
+                <div class="checklist-item">
+                    <input type="checkbox" id="check1">
+                    <label for="check1">Understand the definition and concept of vector processing</label>
+                </div>
+                
+                <div class="checklist-item">
+                    <input type="checkbox" id="check2">
+                    <label for="check2">Know the major components of vector processor architecture</label>
+                </div>
+                
+                <div class="checklist-item">
+                    <input type="checkbox" id="check3">
+                    <label for="check3">Differentiate between vector registers, functional units, and load-store units</label>
+                </div>
+                
+                <div class="checklist-item">
+                    <input type="checkbox" id="check4">
+                    <label for="check4">Explain the purpose and use of vector mask registers</label>
+                </div>
+                
+                <div class="checklist-item">
+                    <input type="checkbox" id="check5">
+                    <label for="check5">Understand MVL (Maximum Vector Length) and VLR (Vector Length Register)</label>
+                </div>
+                
+                <div class="checklist-item">
+                    <input type="checkbox" id="check6">
+                    <label for="check6">Describe vector chaining and its performance benefits</label>
+                </div>
+                
+                <div class="checklist-item">
+                    <input type="checkbox" id="check7">
+                    <label for="check7">Define convoys and chimes in performance analysis</label>
+                </div>
+                
+                <div class="checklist-item">
+                    <input type="checkbox" id="check8">
+                    <label for="check8">Explain strip mining and why it's necessary</label>
+                </div>
+                
+                <div class="checklist-item">
+                    <input type="checkbox" id="check9">
+                    <label for="check9">Compare the three memory access patterns: unit stride, strided, indexed</label>
+                </div>
+                
+                <div class="checklist-item">
+                    <input type="checkbox" id="check10">
+                    <label for="check10">Understand memory bank conflicts and their causes</label>
+                </div>
+                
+                <div class="checklist-item">
+                    <input type="checkbox" id="check11">
+                    <label for="check11">Know the difference between gather and scatter operations</label>
+                </div>
+                
+                <div class="checklist-item">
+                    <input type="checkbox" id="check12">
+                    <label for="check12">Calculate vector execution time using startup time and vector length</label>
+                </div>
+                
+                <div class="checklist-item">
+                    <input type="checkbox" id="check13">
+                    <label for="check13">Compute vector speedup compared to scalar execution</label>
+                </div>
+                
+                <div class="checklist-item">
+                    <input type="checkbox" id="check14">
+                    <label for="check14">Apply Amdahl's Law to vector processor performance</label>
+                </div>
+                
+                <div class="checklist-item">
+                    <input type="checkbox" id="check15">
+                    <label for="check15">Compare vector processors with superscalar processors</label>
+                </div>
+                
+                <div class="checklist-item">
+                    <input type="checkbox" id="check16">
+                    <label for="check16">Compare traditional vector processors with multimedia SIMD extensions</label>
+                </div>
+                
+                <div class="checklist-item">
+                    <input type="checkbox" id="check17">
+                    <label for="check17">List the advantages of vector processing</label>
+                </div>
+                
+                <div class="checklist-item">
+                    <input type="checkbox" id="check18">
+                    <label for="check18">Identify the limitations and challenges of vector processors</label>
+                </div>
+                
+                <div class="checklist-item">
+                    <input type="checkbox" id="check19">
+                    <label for="check19">Know which applications are best suited for vector processing</label>
+                </div>
+                
+                <div class="checklist-item">
+                    <input type="checkbox" id="check20">
+                    <label for="check20">Understand why certain code patterns cannot be vectorized</label>
+                </div>
+                
+                <div class="checklist-item">
+                    <input type="checkbox" id="check21">
+                    <label for="check21">Explain performance optimization guidelines for vector code</label>
+                </div>
+                
+                <div class="checklist-item">
+                    <input type="checkbox" id="check22">
+                    <label for="check22">Understand the role of pipelining in vector functional units</label>
+                </div>
+                
+                <div class="checklist-item">
+                    <input type="checkbox" id="check23">
+                    <label for="check23">Review all MCQ questions and understand the explanations</label>
+                </div>
+                
+                <div class="checklist-item">
+                    <input type="checkbox" id="check24">
+                    <label for="check24">Practice expected exam questions and model answers</label>
+                </div>
+                
+                <div class="checklist-item">
+                    <input type="checkbox" id="check25">
+                    <label for="check25">Memorize key terms and definitions from the glossary</label>
+                </div>
+
+
+            </div>
+        </section>
+
+        <footer>
+            <p><strong>Advanced Computer Architecture</strong></p>
+            <p>Vector Processors Architectures - Final Exam Study Guide</p>
+            <p>Good luck with your exam! 🎓✨</p>
+        </footer>
+    </div>
+</body>
+</html>

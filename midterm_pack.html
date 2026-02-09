@@ -1,0 +1,1931 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Computer Architecture - Midterm Pack</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            min-height: 100vh;
+        }
+
+        /* Header Styles */
+        .header {
+            background: linear-gradient(135deg, #2c3e50, #3498db);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 10px,
+                rgba(255,255,255,0.05) 10px,
+                rgba(255,255,255,0.05) 20px
+            );
+            animation: slide 20s linear infinite;
+        }
+
+        @keyframes slide {
+            0% { transform: translateX(-50px); }
+            100% { transform: translateX(50px); }
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .header .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            position: relative;
+            z-index: 2;
+        }
+
+        .badge {
+            background: #e74c3c;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            margin-top: 1rem;
+            display: inline-block;
+            position: relative;
+            z-index: 2;
+            animation: pulse 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes pulse {
+            from { box-shadow: 0 0 10px rgba(231, 76, 60, 0.5); }
+            to { box-shadow: 0 0 20px rgba(231, 76, 60, 0.8); }
+        }
+
+        /* Table of Contents */
+        .toc-section {
+            padding: 2rem;
+            background: #f8f9fa;
+            border-bottom: 3px solid #3498db;
+        }
+
+        .toc-title {
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            color: #2c3e50;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .toc-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .toc-item {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            text-decoration: none;
+            color: #333;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border-left: 4px solid transparent;
+        }
+
+        .toc-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            border-left-color: #3498db;
+        }
+
+        .toc-item h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: #2c3e50;
+        }
+
+        .toc-item p {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+
+        /* Content Sections */
+        .content {
+            padding: 2rem;
+        }
+
+        .chapter {
+            margin-bottom: 3rem;
+            padding: 2rem;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .chapter-title {
+            font-size: 2rem;
+            color: #2c3e50;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid #3498db;
+        }
+
+        .section {
+            margin: 2rem 0;
+        }
+
+        .section h3 {
+            color: #34495e;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        /* Question Styles */
+        .question {
+            background: #f8f9fa;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 5px;
+            border-left: 4px solid #3498db;
+        }
+
+        .question-number {
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .answer {
+            background: #d4edda;
+            padding: 0.5rem;
+            margin-top: 0.5rem;
+            border-radius: 3px;
+            border-left: 3px solid #27ae60;
+        }
+
+        .answer-label {
+            font-weight: bold;
+            color: #27ae60;
+        }
+
+        /* Key Terms */
+        .key-terms {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .term {
+            background: #e3f2fd;
+            padding: 0.8rem;
+            border-radius: 5px;
+            border-left: 3px solid #2196f3;
+        }
+
+        .term-name {
+            font-weight: bold;
+            color: #1976d2;
+        }
+
+        /* Mock Exam */
+        .mock-exam {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            border-radius: 10px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        .mock-exam h2 {
+            color: #856404;
+            margin-bottom: 1rem;
+        }
+
+        /* Checklist */
+        .checklist {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            margin: 0.5rem 0;
+        }
+
+        .checklist-item input[type="checkbox"] {
+            margin-right: 0.5rem;
+            transform: scale(1.2);
+        }
+
+        /* Footer */
+        .footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        /* Print Styles */
+        @media print {
+            body {
+                background: white;
+            }
+            
+            .header::before {
+                display: none;
+            }
+            
+            .toc-item:hover {
+                transform: none;
+                box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            }
+            
+            .chapter {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+            
+            .question {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .toc-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .content {
+                padding: 1rem;
+            }
+            
+            .chapter {
+                padding: 1rem;
+            }
+            
+            .key-terms {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>Advanced Computer Architecture</h1>
+            <p class="subtitle">ENCS 5331</p>
+            <div class="badge">MIDTERM STUDY PACK</div>
+        </header>
+
+        <!-- Table of Contents -->
+        <section class="toc-section">
+            <h2 class="toc-title">Table of Contents</h2>
+            <div class="toc-grid">
+                <a href="#ch01" class="toc-item">
+                    <h3>Chapter 01</h3>
+                    <p>Introduction and Motivation</p>
+                </a>
+                <a href="#ch02" class="toc-item">
+                    <h3>Chapter 02</h3>
+                    <p>Dynamic Branch Prediction</p>
+                </a>
+                <a href="#ch03" class="toc-item">
+                    <h3>Chapter 03</h3>
+                    <p>Superscalar Processors</p>
+                </a>
+                <a href="#ch04" class="toc-item">
+                    <h3>Chapter 04</h3>
+                    <p>Parallel Processors</p>
+                </a>
+                <a href="#ch06" class="toc-item">
+                    <h3>Chapter 06</h3>
+                    <p>Architectural Simulation</p>
+                </a>
+                <a href="#ch07" class="toc-item">
+                    <h3>Chapter 07</h3>
+                    <p>Interconnection Networks</p>
+                </a>
+                <a href="#ch08" class="toc-item">
+                    <h3>Chapter 08</h3>
+                    <p>Vector Processors</p>
+                </a>
+                <a href="#ch09" class="toc-item">
+                    <h3>Chapter 09</h3>
+                    <p>GPU Architectures</p>
+                </a>
+                <a href="#mock-exam" class="toc-item">
+                    <h3>Mock Midterm</h3>
+                    <p>30-40 Mixed Questions</p>
+                </a>
+                <a href="#checklist" class="toc-item">
+                    <h3>Exam Checklist</h3>
+                    <p>Final Preparation</p>
+                </a>
+            </div>
+        </section>
+
+        <!-- Content Area -->
+        <main class="content">
+            
+            <!-- CHAPTER 01: Introduction and Motivation -->
+            <section id="ch01" class="chapter">
+                <h2 class="chapter-title">Chapter 01: Introduction and Motivation</h2>
+                
+                <div class="section">
+                    <h3>📋 Quick Summary</h3>
+                    <p>This chapter introduces the fundamental concepts of computer architecture evolution, performance metrics, and the motivation behind advanced architectural techniques. It covers the basic principles that drive modern processor design and the need for architectural innovation.</p>
+                </div>
+
+                <div class="section">
+                    <h3>🔑 Key Terms</h3>
+                    <div class="key-terms">
+                        <div class="term">
+                            <div class="term-name">MIPS (Million Instructions Per Second)</div>
+                            <div>Performance metric for processor speed</div>
+                        </div>
+                        <div class="term">
+                            <div class="term-name">CPI (Cycles Per Instruction)</div>
+                            <div>Average number of clock cycles per instruction</div>
+                        </div>
+                        <div class="term">
+                            <div class="term-name">Instruction-Level Parallelism (ILP)</div>
+                            <div>Overlapping execution of multiple instructions</div>
+                        </div>
+                        <div class="term">
+                            <div class="term-name">Von Neumann Architecture</div>
+                            <div>Stored-program computer architecture</div>
+                        </div>
+                        <div class="term">
+                            <div class="term-name">Amdahl's Law</div>
+                            <div>Theoretical speedup in latency of task execution</div>
+                        </div>
+                        <div class="term">
+                            <div class="term-name">Moore's Law</div>
+                            <div>Observation about transistor density doubling</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3>📝 Multiple Choice Questions</h3>
+                    
+                    <div class="question">
+                        <div class="question-number">1.</div> What is the primary motivation for developing advanced computer architectures?
+                        <br>A) Reduce cost B) Improve performance C) Increase size D) Simplify design
+                        <div class="answer">
+                            <span class="answer-label">Answer: B)</span> Performance improvement is the main driver for architectural advancement.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">2.</div> Which metric best represents processor performance?
+                        <br>A) Clock frequency only B) Cache size C) Execution time D) Transistor count
+                        <div class="answer">
+                            <span class="answer-label">Answer: C)</span> Execution time is the most accurate performance measure.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">3.</div> Amdahl's Law primarily deals with:
+                        <br>A) Memory hierarchy B) Parallel processing speedup C) Cache performance D) Instruction encoding
+                        <div class="answer">
+                            <span class="answer-label">Answer: B)</span> Amdahl's Law calculates theoretical speedup from parallelization.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">4.</div> The Von Neumann bottleneck refers to:
+                        <br>A) CPU speed B) Memory-processor communication C) Cache misses D) Pipeline stalls
+                        <div class="answer">
+                            <span class="answer-label">Answer: B)</span> Limited bandwidth between memory and processor creates bottleneck.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">5.</div> What does ILP stand for?
+                        <br>A) Integrated Logic Programming B) Instruction-Level Parallelism C) Internal Loop Processing D) Indexed Logic Performance
+                        <div class="answer">
+                            <span class="answer-label">Answer: B)</span> ILP exploits parallel execution of instructions.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">6.</div> Moore's Law originally predicted:
+                        <br>A) CPU speed doubling B) Memory capacity doubling C) Transistor density doubling D) Cache size doubling
+                        <div class="answer">
+                            <span class="answer-label">Answer: C)</span> Moore's Law focused on transistor density growth.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">7.</div> The term "computer architecture" refers to:
+                        <br>A) Physical computer design B) Software organization C) Instruction set and system organization D) Programming languages
+                        <div class="answer">
+                            <span class="answer-label">Answer: C)</span> Architecture encompasses instruction set and system design.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">8.</div> Which factor does NOT directly affect processor performance?
+                        <br>A) Clock frequency B) Instruction count C) Monitor size D) CPI
+                        <div class="answer">
+                            <span class="answer-label">Answer: C)</span> Monitor size is not related to processor performance.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">9.</div> Power consumption became a major concern because:
+                        <br>A) Environmental regulations B) Heat generation and battery life C) Cost reduction D) Space constraints
+                        <div class="answer">
+                            <span class="answer-label">Answer: B)</span> Power affects thermal management and mobile device battery life.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">10.</div> The performance equation is:
+                        <br>A) Time = Instructions × CPI × Clock B) Time = Instructions × CPI ÷ Clock C) Time = Instructions ÷ (CPI × Clock) D) Time = (Instructions × CPI) ÷ Clock
+                        <div class="answer">
+                            <span class="answer-label">Answer: D)</span> CPU time equals instruction count times CPI divided by clock frequency.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3>✅ True/False Questions</h3>
+                    
+                    <div class="question">
+                        <div class="question-number">1.</div> Higher clock frequency always means better performance.
+                        <div class="answer">
+                            <span class="answer-label">False</span> - CPI and instruction count also affect performance.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">2.</div> MIPS is always a reliable performance metric.
+                        <div class="answer">
+                            <span class="answer-label">False</span> - MIPS can be misleading due to different instruction complexities.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">3.</div> Amdahl's Law shows unlimited speedup is possible with infinite processors.
+                        <div class="answer">
+                            <span class="answer-label">False</span> - Serial portion limits maximum speedup.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">4.</div> Computer architecture only involves hardware design.
+                        <div class="answer">
+                            <span class="answer-label">False</span> - It includes instruction set architecture and system organization.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">5.</div> Power wall refers to the difficulty of increasing clock speeds due to power constraints.
+                        <div class="answer">
+                            <span class="answer-label">True</span> - Power consumption limits further clock frequency increases.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3>💬 Short Q&A</h3>
+                    
+                    <div class="question">
+                        <div class="question-number">Q1:</div> Explain the performance equation and its components.
+                        <div class="answer">
+                            CPU Time = (Instruction Count × CPI) ÷ Clock Frequency. Components: Instruction Count (program-dependent), CPI (architecture and program-dependent), Clock Frequency (technology-dependent).
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">Q2:</div> What are the main challenges that motivated the development of advanced architectures?
+                        <div class="answer">
+                            Memory wall (growing gap between processor and memory speed), power wall (power consumption limits), ILP wall (limited instruction-level parallelism), and the need for better performance/cost ratios.
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CHAPTER 02: Dynamic Branch Prediction -->
+            <section id="ch02" class="chapter">
+                <h2 class="chapter-title">Chapter 02: Dynamic Branch Prediction</h2>
+                
+                <div class="section">
+                    <h3>📋 Quick Summary</h3>
+                    <p>Branch prediction is crucial for maintaining pipeline efficiency in modern processors. This chapter covers various dynamic branch prediction techniques including two-level predictors, correlating predictors, and tournament predictors that adapt to program behavior at runtime.</p>
+                </div>
+
+                <div class="section">
+                    <h3>🔑 Key Terms</h3>
+                    <div class="key-terms">
+                        <div class="term">
+                            <div class="term-name">Branch Target Buffer (BTB)</div>
+                            <div>Cache storing branch target addresses</div>
+                        </div>
+                        <div class="term">
+                            <div class="term-name">Two-Level Predictor</div>
+                            <div>Uses history to predict branch outcomes</div>
+                        </div>
+                        <div class="term">
+                            <div class="term-name">Correlating Predictor</div>
+                            <div>Uses other branches' history for prediction</div>
+                        </div>
+                        <div class="term">
+                            <div class="term-name">Tournament Predictor</div>
+                            <div>Combines multiple prediction schemes</div>
+                        </div>
+                        <div class="term">
+                            <div class="term-name">Branch Penalty</div>
+                            <div>Performance cost of mispredicted branches</div>
+                        </div>
+                        <div class="term">
+                            <div class="term-name">Saturating Counter</div>
+                            <div>Counter with limited range for state tracking</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3>📝 Multiple Choice Questions</h3>
+                    
+                    <div class="question">
+                        <div class="question-number">1.</div> What is the main purpose of branch prediction?
+                        <br>A) Reduce memory usage B) Avoid pipeline stalls C) Increase cache hits D) Simplify instruction decoding
+                        <div class="answer">
+                            <span class="answer-label">Answer: B)</span> Branch prediction prevents pipeline bubbles from branch delays.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">2.</div> A 2-bit saturating counter has states:
+                        <br>A) 00, 01, 10, 11 B) 0, 1 C) Strongly/Weakly Taken/Not Taken D) Both A and C
+                        <div class="answer">
+                            <span class="answer-label">Answer: D)</span> 2-bit counter uses 4 states representing prediction confidence.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">3.</div> Global history predictors use:
+                        <br>A) Local branch history B) Global branch pattern C) Cache miss rates D) Instruction addresses
+                        <div class="answer">
+                            <span class="answer-label">Answer: B)</span> Global predictors track recent branch outcomes from all branches.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">4.</div> Branch Target Buffer (BTB) stores:
+                        <br>A) Branch conditions B) Target addresses C) Prediction bits D) Branch instructions
+                        <div class="answer">
+                            <span class="answer-label">Answer: B)</span> BTB caches the target addresses of taken branches.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">5.</div> Correlating predictors improve accuracy by:
+                        <br>A) Using larger counters B) Considering other branches' behavior C) Faster access time D) More cache space
+                        <div class="answer">
+                            <span class="answer-label">Answer: B)</span> They exploit correlation between different branches.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">6.</div> A (2,2) correlating predictor uses:
+                        <br>A) 2-bit history, 2-bit counters B) 2 levels, 2 bits C) 2 predictors, 2 entries D) 2-way associative, 2 bits
+                        <div class="answer">
+                            <span class="answer-label">Answer: A)</span> First number is history bits, second is counter bits.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">7.</div> Tournament predictors:
+                        <br>A) Use single best predictor B) Combine multiple predictors C) Only work for loops D) Require special instructions
+                        <div class="answer">
+                            <span class="answer-label">Answer: B)</span> They select among multiple prediction schemes dynamically.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">8.</div> Branch prediction accuracy typically ranges:
+                        <br>A) 50-60% B) 70-80% C) 90-95% D) 99-100%
+                        <div class="answer">
+                            <span class="answer-label">Answer: C)</span> Modern predictors achieve very high accuracy.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">9.</div> The return address stack (RAS) predicts:
+                        <br>A) All branches B) Function returns C) Loop branches D) Conditional branches
+                        <div class="answer">
+                            <span class="answer-label">Answer: B)</span> RAS specifically handles function call returns.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">10.</div> Branch misprediction penalty increases with:
+                        <br>A) Cache size B) Pipeline depth C) Clock frequency D) Instruction width
+                        <div class="answer">
+                            <span class="answer-label">Answer: B)</span> Deeper pipelines require more cycles to recover from misprediction.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3>✅ True/False Questions</h3>
+                    
+                    <div class="question">
+                        <div class="question-number">1.</div> Static branch prediction always outperforms dynamic prediction.
+                        <div class="answer">
+                            <span class="answer-label">False</span> - Dynamic prediction adapts to program behavior.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">2.</div> A larger branch history always improves prediction accuracy.
+                        <div class="answer">
+                            <span class="answer-label">False</span> - Too much history can introduce noise and reduce accuracy.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">3.</div> Tournament predictors can adapt to different program phases.
+                        <div class="answer">
+                            <span class="answer-label">True</span> - They switch between predictors based on performance.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">4.</div> Branch prediction is only useful for conditional branches.
+                        <div class="answer">
+                            <span class="answer-label">False</span> - Also helpful for indirect branches and function returns.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">5.</div> Perfect branch prediction would eliminate all pipeline stalls.
+                        <div class="answer">
+                            <span class="answer-label">False</span> - Other hazards like data dependencies can still cause stalls.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3>💬 Short Q&A</h3>
+                    
+                    <div class="question">
+                        <div class="question-number">Q1:</div> Compare local vs. global branch predictors.
+                        <div class="answer">
+                            Local predictors use individual branch history (good for regular patterns). Global predictors use recent branch pattern from all branches (better for correlated branches). Global often performs better overall.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">Q2:</div> How does a tournament predictor work?
+                        <div class="answer">
+                            Uses a meta-predictor to choose between two or more different prediction schemes (e.g., local vs. global). It tracks which predictor performs better for each branch and selects accordingly.
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CHAPTER 03: Superscalar Processors -->
+            <section id="ch03" class="chapter">
+                <h2 class="chapter-title">Chapter 03: Superscalar Processors</h2>
+                
+                <div class="section">
+                    <h3>📋 Quick Summary</h3>
+                    <p>Superscalar processors can execute multiple instructions simultaneously by having multiple execution units. This chapter covers instruction fetch, decode, issue, and execution mechanisms that enable instruction-level parallelism in modern processors.</p>
+                </div>
+
+                <div class="section">
+                    <h3>🔑 Key Terms</h3>
+                    <div class="key-terms">
+                        <div class="term">
+                            <div class="term-name">Superscalar</div>
+                            <div>Multiple instructions executed per clock cycle</div>
+                        </div>
+                        <div class="term">
+                            <div class="term-name">Issue Width</div>
+                            <div>Number of instructions issued per cycle</div>
+                        </div>
+                        <div class="term">
+                            <div class="term-name">Out-of-Order Execution</div>
+                            <div>Instructions execute when operands are ready</div>
+                        </div>
+                        <div class="term">
+                            <div class="term-name">Reorder Buffer (ROB)</div>
+                            <div>Maintains program order for instruction commit</div>
+                        </div>
+                        <div class="term">
+                            <div class="term-name">Register Renaming</div>
+                            <div>Eliminates false dependencies on registers</div>
+                        </div>
+                        <div class="term">
+                            <div class="term-name">Reservation Stations</div>
+                            <div>Hold instructions waiting for operands</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3>📝 Multiple Choice Questions</h3>
+                    
+                    <div class="question">
+                        <div class="question-number">1.</div> Superscalar processors achieve higher performance by:
+                        <br>A) Higher clock frequency B) Better caches C) Multiple instruction execution D) Larger registers
+                        <div class="answer">
+                            <span class="answer-label">Answer: C)</span> Superscalar means executing multiple instructions per cycle.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">2.</div> The main limitation of in-order execution is:
+                        <br>A) Complex hardware B) High power C) Pipeline stalls from dependencies D) Large area
+                        <div class="answer">
+                            <span class="answer-label">Answer: C)</span> Dependencies can block subsequent independent instructions.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">3.</div> Register renaming eliminates:
+                        <br>A) True dependencies B) False dependencies C) Control dependencies D) Memory dependencies
+                        <div class="answer">
+                            <span class="answer-label">Answer: B)</span> Register renaming removes WAR and WAW hazards.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">4.</div> The Reorder Buffer (ROB) ensures:
+                        <br>A) Faster execution B) Program order commit C) Better branch prediction D) Reduced power
+                        <div class="answer">
+                            <span class="answer-label">Answer: B)</span> ROB maintains correct program semantics despite out-of-order execution.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">5.</div> Tomasulo's algorithm uses:
+                        <br>A) Centralized control B) Reservation stations C) Scoreboard D) Static scheduling
+                        <div class="answer">
+                            <span class="answer-label">Answer: B)</span> Reservation stations enable distributed instruction scheduling.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">6.</div> WAR hazards are:
+                        <br>A) Write After Read B) Write After Write C) Read After Write D) Write And Read
+                        <div class="answer">
+                            <span class="answer-label">Answer: A)</span> Write After Read dependency, eliminated by renaming.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">7.</div> Issue width refers to:
+                        <br>A) Pipeline width B) Instructions issued per cycle C) Register file width D) Memory bandwidth
+                        <div class="answer">
+                            <span class="answer-label">Answer: B)</span> Maximum instructions that can start execution per cycle.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">8.</div> Speculative execution allows:
+                        <br>A) Faster clocks B) Execution beyond branches C) Better caching D) Reduced power
+                        <div class="answer">
+                            <span class="answer-label">Answer: B)</span> Execute instructions before branch outcome is known.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">9.</div> The commit stage in superscalar processors:
+                        <br>A) Executes instructions B) Updates architectural state C) Fetches instructions D) Predicts branches
+                        <div class="answer">
+                            <span class="answer-label">Answer: B)</span> Commit makes instruction results visible to program.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">10.</div> Common queue is also known as:
+                        <br>A) Issue queue B) Reorder buffer C) Reservation station D) Load/store queue
+                        <div class="answer">
+                            <span class="answer-label">Answer: A)</span> Queue holding decoded instructions ready for issue.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">11.</div> Physical registers in register renaming:
+                        <br>A) Are fewer than logical registers B) Equal logical registers C) Exceed logical registers D) Are not needed
+                        <div class="answer">
+                            <span class="answer-label">Answer: C)</span> More physical registers needed to eliminate false dependencies.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">12.</div> Superscalar processors differ from VLIW in:
+                        <br>A) Multiple execution units B) Dynamic scheduling C) Parallel execution D) Complex instructions
+                        <div class="answer">
+                            <span class="answer-label">Answer: B)</span> Superscalar uses hardware scheduling, VLIW uses compiler scheduling.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3>✅ True/False Questions</h3>
+                    
+                    <div class="question">
+                        <div class="question-number">1.</div> All superscalar processors use out-of-order execution.
+                        <div class="answer">
+                            <span class="answer-label">False</span> - Some superscalar processors execute in-order.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">2.</div> Register renaming requires more physical registers than architectural registers.
+                        <div class="answer">
+                            <span class="answer-label">True</span> - Additional registers needed for renaming.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">3.</div> Out-of-order execution always improves performance.
+                        <div class="answer">
+                            <span class="answer-label">False</span> - Benefits depend on program characteristics and hardware complexity.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">4.</div> The ROB is necessary for precise exceptions in out-of-order processors.
+                        <div class="answer">
+                            <span class="answer-label">True</span> - ROB enables precise interrupt handling.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">5.</div> Superscalar processors can achieve perfect speedup equal to issue width.
+                        <div class="answer">
+                            <span class="answer-label">False</span> - Dependencies and resource conflicts limit actual speedup.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3>💬 Short Q&A</h3>
+                    
+                    <div class="question">
+                        <div class="question-number">Q1:</div> Explain the key components of Tomasulo's algorithm.
+                        <div class="answer">
+                            Reservation stations (hold instructions waiting for operands), common data bus (broadcasts results), register renaming (eliminates false dependencies), and distributed scheduling (instructions issue when operands ready).
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">Q2:</div> What are the challenges in designing wider-issue superscalar processors?
+                        <div class="answer">
+                            Register file ports increase quadratically, bypass network complexity, instruction fetch bandwidth, increased power consumption, diminishing returns due to limited ILP in programs.
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PLACEHOLDER FOR CHAPTERS 4-7 -->
+            
+            <!-- CHAPTER 04: Parallel Processors -->
+            <section id="ch04" class="chapter">
+                <h2 class="chapter-title">Chapter 04: Parallel Processors</h2>
+                
+                <div class="section">
+                    <h3>📋 Quick Summary</h3>
+                    <p>This chapter explores parallel processing architectures including multiprocessors, multicomputers, and various interconnection schemes. It covers shared memory vs. distributed memory systems, cache coherence protocols, and scalability issues in parallel systems.</p>
+                </div>
+
+                <div class="section">
+                    <h3>🔑 Key Terms</h3>
+                    <div class="key-terms">
+                        <div class="term">
+                            <div class="term-name">SIMD (Single Instruction, Multiple Data)</div>
+                            <div>Same operation on multiple data elements</div>
+                        </div>
+                        <div class="term">
+                            <div class="term-name">MIMD (Multiple Instruction, Multiple Data)</div>
+                            <div>Independent instruction streams on different data</div>
+                        </div>
+                        <div class="term">
+                            <div class="term-name">Cache Coherence</div>
+                            <div>Maintaining consistency of cached data</div>
+                        </div>
+                        <div class="term">
+                            <div class="term-name">MESI Protocol</div>
+                            <div>Modified, Exclusive, Shared, Invalid states</div>
+                        </div>
+                        <div class="term">
+                            <div class="term-name">UMA (Uniform Memory Access)</div>
+                            <div>Equal access time to all memory locations</div>
+                        </div>
+                        <div class="term">
+                            <div class="term-name">NUMA (Non-Uniform Memory Access)</div>
+                            <div>Variable access times based on memory location</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3>📝 Multiple Choice Questions</h3>
+                    
+                    <div class="question">
+                        <div class="question-number">1.</div> Flynn's taxonomy classifies computer architectures based on:
+                        <br>A) Memory type B) Instruction and data streams C) Clock frequency D) Cache size
+                        <div class="answer">
+                            <span class="answer-label">Answer: B)</span> Flynn's taxonomy uses instruction and data stream multiplicity.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">2.</div> SIMD architectures are best suited for:
+                        <br>A) General purpose computing B) Vector operations C) Branch-intensive code D) Random memory access
+                        <div class="answer">
+                            <span class="answer-label">Answer: B)</span> SIMD excels at parallel vector and matrix operations.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">3.</div> The main challenge in shared memory multiprocessors is:
+                        <br>A) Power consumption B) Cache coherence C) Instruction decoding D) Branch prediction
+                        <div class="answer">
+                            <span class="answer-label">Answer: B)</span> Multiple caches can have inconsistent copies of data.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">4.</div> MESI protocol states represent:
+                        <br>A) Memory types B) Cache line states C) Processor modes D) Instruction types
+                        <div class="answer">
+                            <span class="answer-label">Answer: B)</span> MESI tracks cache line coherence states.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">5.</div> UMA systems have:
+                        <br>A) No shared memory B) Uniform memory access time C) Only distributed memory D) Variable access times
+                        <div class="answer">
+                            <span class="answer-label">Answer: B)</span> UMA provides equal access time to all memory locations.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">6.</div> Bus-based multiprocessors are limited by:
+                        <br>A) Cache size B) Register count C) Bus bandwidth D) Pipeline depth
+                        <div class="answer">
+                            <span class="answer-label">Answer: C)</span> Shared bus becomes bottleneck with more processors.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">7.</div> Directory-based coherence protocols:
+                        <br>A) Use broadcast messages B) Scale better than snooping C) Require bus arbitration D) Only work with UMA
+                        <div class="answer">
+                            <span class="answer-label">Answer: B)</span> Directory protocols avoid broadcast and scale better.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">8.</div> False sharing occurs when:
+                        <br>A) Cache miss happens B) Different variables in same cache line accessed by different processors C) Memory is full D) Branch prediction fails
+                        <div class="answer">
+                            <span class="answer-label">Answer: B)</span> False sharing causes unnecessary coherence traffic.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">9.</div> Distributed memory systems communicate via:
+                        <br>A) Shared variables B) Message passing C) Cache coherence D) Bus snooping
+                        <div class="answer">
+                            <span class="answer-label">Answer: B)</span> No shared memory requires explicit message passing.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">10.</div> Amdahl's Law in parallel processing shows:
+                        <br>A) Perfect speedup is always possible B) Serial portions limit speedup C) More memory improves performance D) Cache size affects parallelism
+                        <div class="answer">
+                            <span class="answer-label">Answer: B)</span> Sequential parts of program limit parallel speedup.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3>✅ True/False Questions</h3>
+                    
+                    <div class="question">
+                        <div class="question-number">1.</div> All parallel processors must use shared memory.
+                        <div class="answer">
+                            <span class="answer-label">False</span> - Distributed memory systems use message passing.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">2.</div> Cache coherence is only a problem in shared memory systems.
+                        <div class="answer">
+                            <span class="answer-label">True</span> - Distributed memory systems don't share cached data.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">3.</div> NUMA systems provide uniform memory access times.
+                        <div class="answer">
+                            <span class="answer-label">False</span> - NUMA has non-uniform (variable) access times.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">4.</div> Directory-based protocols require more memory overhead than snooping.
+                        <div class="answer">
+                            <span class="answer-label">True</span> - Directory requires storage for sharing information.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">5.</div> SIMD processors can handle conditional branches efficiently.
+                        <div class="answer">
+                            <span class="answer-label">False</span> - SIMD struggles with divergent control flow.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3>💬 Short Q&A</h3>
+                    
+                    <div class="question">
+                        <div class="question-number">Q1:</div> Compare snooping vs. directory-based cache coherence protocols.
+                        <div class="answer">
+                            Snooping: Uses broadcast on shared bus, simpler but doesn't scale. Directory: Maintains sharing info in memory, point-to-point messages, better scalability but higher memory overhead.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">Q2:</div> What are the main advantages and disadvantages of shared memory vs. distributed memory systems?
+                        <div class="answer">
+                            Shared memory: Easy programming model, cache coherence overhead, limited scalability. Distributed memory: Better scalability, explicit communication, more complex programming, no coherence overhead.
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CHAPTER 06: Architectural Simulation -->
+            <section id="ch06" class="chapter">
+                <h2 class="chapter-title">Chapter 06: Architectural Simulation</h2>
+                
+                <div class="section">
+                    <h3>📋 Quick Summary</h3>
+                    <p>Architectural simulation is essential for designing and evaluating computer systems before physical implementation. This chapter covers simulation methodologies, performance metrics, statistical sampling techniques, and validation approaches used in computer architecture research and development.</p>
+                </div>
+
+                <div class="section">
+                    <h3>🔑 Key Terms</h3>
+                    <div class="key-terms">
+                        <div class="term">
+                            <div class="term-name">Cycle-Accurate Simulation</div>
+                            <div>Models system behavior cycle by cycle</div>
+                        </div>
+                        <div class="term">
+                            <div class="term-name">Trace-Driven Simulation</div>
+                            <div>Uses pre-recorded execution traces</div>
+                        </div>
+                        <div class="term">
+                            <div class="term-name">Execution-Driven Simulation</div>
+                            <div>Actually executes program during simulation</div>
+                        </div>
+                        <div class="term">
+                            <div class="term-name">Statistical Sampling</div>
+                            <div>Simulates representative portions of programs</div>
+                        </div>
+                        <div class="term">
+                            <div class="term-name">Warm-up Period</div>
+                            <div>Initial simulation time to reach steady state</div>
+                        </div>
+                        <div class="term">
+                            <div class="term-name">Validation</div>
+                            <div>Comparing simulation results with real systems</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3>📝 Multiple Choice Questions</h3>
+                    
+                    <div class="question">
+                        <div class="question-number">1.</div> The primary purpose of architectural simulation is:
+                        <br>A) Running software B) Design space exploration C) Code debugging D) System testing
+                        <div class="answer">
+                            <span class="answer-label">Answer: B)</span> Simulation enables evaluation of design alternatives before implementation.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">2.</div> Cycle-accurate simulation provides:
+                        <br>A) Fastest simulation speed B) Precise timing information C) Lowest memory usage D) Best power estimates
+                        <div class="answer">
+                            <span class="answer-label">Answer: B)</span> Models exact cycle-by-cycle behavior for accurate timing.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">3.</div> Trace-driven simulation's main limitation is:
+                        <br>A) Slow execution B) No feedback between architecture and program behavior C) High memory usage D) Complex implementation
+                        <div class="answer">
+                            <span class="answer-label">Answer: B)</span> Pre-recorded traces can't adapt to architectural changes.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">4.</div> Statistical sampling is used to:
+                        <br>A) Improve accuracy B) Reduce simulation time C) Increase cache size D) Better branch prediction
+                        <div class="answer">
+                            <span class="answer-label">Answer: B)</span> Simulates representative samples instead of entire programs.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">5.</div> Warm-up period is necessary to:
+                        <br>A) Heat up the processor B) Initialize caches and predictors C) Check for errors D) Calibrate tools
+                        <div class="answer">
+                            <span class="answer-label">Answer: B)</span> Brings microarchitectural state to representative condition.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">6.</div> SimPoint methodology helps with:
+                        <br>A) Cache design B) Program phase identification C) Power estimation D) Validation
+                        <div class="answer">
+                            <span class="answer-label">Answer: B)</span> Identifies representative program phases for sampling.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">7.</div> Functional simulation focuses on:
+                        <br>A) Timing accuracy B) Power consumption C) Correctness of computation D) Cache behavior
+                        <div class="answer">
+                            <span class="answer-label">Answer: C)</span> Ensures program produces correct results.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">8.</div> The trade-off in simulation is typically between:
+                        <br>A) Speed and accuracy B) Power and performance C) Cost and complexity D) Size and speed
+                        <div class="answer">
+                            <span class="answer-label">Answer: A)</span> More detailed models are slower but more accurate.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">9.</div> Confidence intervals in simulation help determine:
+                        <br>A) Simulation speed B) Statistical significance of results C) Memory requirements D) Power consumption
+                        <div class="answer">
+                            <span class="answer-label">Answer: B)</span> Indicates reliability and precision of measurements.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">10.</div> Checkpointing in simulation is used for:
+                        <br>A) Error recovery B) Saving simulation state C) Performance analysis D) Validation
+                        <div class="answer">
+                            <span class="answer-label">Answer: B)</span> Allows resuming simulation from specific points.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3>✅ True/False Questions</h3>
+                    
+                    <div class="question">
+                        <div class="question-number">1.</div> Higher simulation accuracy always requires more computation time.
+                        <div class="answer">
+                            <span class="answer-label">True</span> - More detailed models require more computation.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">2.</div> Trace-driven simulation can model speculative execution accurately.
+                        <div class="answer">
+                            <span class="answer-label">False</span> - Pre-recorded traces can't capture speculation effects.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">3.</div> Statistical sampling can provide results as accurate as full simulation.
+                        <div class="answer">
+                            <span class="answer-label">True</span> - With proper sampling, accuracy can be very high.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">4.</div> Validation against real hardware is unnecessary if simulation is detailed.
+                        <div class="answer">
+                            <span class="answer-label">False</span> - Validation is essential to ensure simulation accuracy.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">5.</div> Execution-driven simulation is always more accurate than trace-driven.
+                        <div class="answer">
+                            <span class="answer-label">True</span> - Execution-driven can capture architectural feedback effects.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3>💬 Short Q&A</h3>
+                    
+                    <div class="question">
+                        <div class="question-number">Q1:</div> Describe the key differences between functional and timing simulation.
+                        <div class="answer">
+                            Functional simulation only checks program correctness without timing details (fast). Timing simulation models exact cycle behavior including pipelines, caches, and contention (slow but accurate for performance analysis).
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">Q2:</div> Why is statistical sampling important in architectural simulation?
+                        <div class="answer">
+                            Programs can run for billions of instructions, making full simulation impractical. Statistical sampling identifies representative program phases, enabling accurate results with dramatically reduced simulation time while maintaining confidence.
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CHAPTER 07: Interconnection Networks -->
+            <section id="ch07" class="chapter">
+                <h2 class="chapter-title">Chapter 07: Interconnection Networks</h2>
+                
+                <div class="section">
+                    <h3>📋 Quick Summary</h3>
+                    <p>Interconnection networks provide communication pathways in parallel and distributed systems. This chapter covers network topologies, routing algorithms, flow control mechanisms, and performance metrics for different interconnection architectures.</p>
+                </div>
+
+                <div class="section">
+                    <h3>🔑 Key Terms</h3>
+                    <div class="key-terms">
+                        <div class="term">
+                            <div class="term-name">Network Topology</div>
+                            <div>Physical or logical arrangement of interconnections</div>
+                        </div>
+                        <div class="term">
+                            <div class="term-name">Bisection Bandwidth</div>
+                            <div>Minimum bandwidth when network is cut in half</div>
+                        </div>
+                        <div class="term">
+                            <div class="term-name">Routing Algorithm</div>
+                            <div>Method for determining message paths</div>
+                        </div>
+                        <div class="term">
+                            <div class="term-name">Flow Control</div>
+                            <div>Managing buffer allocation and message flow</div>
+                        </div>
+                        <div class="term">
+                            <div class="term-name">Wormhole Routing</div>
+                            <div>Pipeline packet transmission through network</div>
+                        </div>
+                        <div class="term">
+                            <div class="term-name">Deadlock</div>
+                            <div>Circular dependency preventing message progress</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3>📝 Multiple Choice Questions</h3>
+                    
+                    <div class="question">
+                        <div class="question-number">1.</div> Bus networks have the advantage of:
+                        <br>A) High bandwidth B) Low latency C) Simple arbitration D) Perfect scalability
+                        <div class="answer">
+                            <span class="answer-label">Answer: C)</span> Buses provide simple, centralized arbitration mechanism.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">2.</div> The main disadvantage of fully connected networks is:
+                        <br>A) High latency B) Complex routing C) Cost scaling O(n²) D) Low bandwidth
+                        <div class="answer">
+                            <span class="answer-label">Answer: C)</span> Number of connections grows quadratically with nodes.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">3.</div> 2D mesh networks have a diameter of:
+                        <br>A) 2√n B) 2(√n - 1) C) n D) log n
+                        <div class="answer">
+                            <span class="answer-label">Answer: B)</span> Maximum distance in 2D mesh is 2(√n - 1).
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">4.</div> Hypercube networks have the property that:
+                        <br>A) Diameter equals log n B) Degree equals n C) Cost equals n D) Bisection equals 1
+                        <div class="answer">
+                            <span class="answer-label">Answer: A)</span> Hypercube diameter is logarithmic in number of nodes.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">5.</div> Store-and-forward routing:
+                        <br>A) Uses no buffers B) Forwards packets immediately C) Stores complete packets at each node D) Only works in meshes
+                        <div class="answer">
+                            <span class="answer-label">Answer: C)</span> Each node fully receives packet before forwarding.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">6.</div> Wormhole routing reduces:
+                        <br>A) Network cost B) Latency C) Buffer requirements D) All of the above
+                        <div class="answer">
+                            <span class="answer-label">Answer: D)</span> Wormhole routing has multiple advantages.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">7.</div> Deadlock in networks can be prevented by:
+                        <br>A) Larger buffers B) Faster routing C) Restricting routing paths D) More bandwidth
+                        <div class="answer">
+                            <span class="answer-label">Answer: C)</span> Deadlock-free routing algorithms prevent cycles.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">8.</div> Dimension-order routing in meshes:
+                        <br>A) Is always optimal B) Can cause deadlock C) Is deadlock-free D) Requires virtual channels
+                        <div class="answer">
+                            <span class="answer-label">Answer: C)</span> Dimension-order routing naturally avoids deadlock.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">9.</div> Virtual channels help with:
+                        <br>A) Reducing cost B) Deadlock avoidance C) Increasing throughput D) All of the above
+                        <div class="answer">
+                            <span class="answer-label">Answer: D)</span> Virtual channels provide multiple benefits.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">10.</div> Fat tree networks provide:
+                        <br>A) Constant bisection bandwidth B) High degree nodes C) Low cost D) Simple routing
+                        <div class="answer">
+                            <span class="answer-label">Answer: A)</span> Fat trees maintain bandwidth at all levels.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">11.</div> Network latency consists of:
+                        <br>A) Only propagation delay B) Only queuing delay C) Routing + propagation + transmission + queuing D) Only transmission time
+                        <div class="answer">
+                            <span class="answer-label">Answer: C)</span> Total latency includes all delay components.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">12.</div> Crossbar switches provide:
+                        <br>A) Low cost B) Non-blocking communication C) Simple control D) Low power
+                        <div class="answer">
+                            <span class="answer-label">Answer: B)</span> Crossbars allow simultaneous connections without blocking.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3>✅ True/False Questions</h3>
+                    
+                    <div class="question">
+                        <div class="question-number">1.</div> Higher network degree always means better performance.
+                        <div class="answer">
+                            <span class="answer-label">False</span> - Higher degree increases cost and may not always improve performance.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">2.</div> Wormhole routing can lead to deadlock if not carefully designed.
+                        <div class="answer">
+                            <span class="answer-label">True</span> - Blocked packets can create circular dependencies.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">3.</div> Bisection bandwidth determines network's maximum throughput.
+                        <div class="answer">
+                            <span class="answer-label">True</span> - Bisection bandwidth limits worst-case communication.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">4.</div> Adaptive routing always outperforms deterministic routing.
+                        <div class="answer">
+                            <span class="answer-label">False</span> - Adaptive routing adds complexity and may not always help.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">5.</div> Virtual channels require additional buffer space.
+                        <div class="answer">
+                            <span class="answer-label">True</span> - Multiple virtual channels need separate buffer allocation.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3>💬 Short Q&A</h3>
+                    
+                    <div class="question">
+                        <div class="question-number">Q1:</div> Compare the trade-offs between mesh and hypercube network topologies.
+                        <div class="answer">
+                            Mesh: Lower degree (4 vs. log n), higher diameter (2√n vs. log n), simpler layout, easier to scale. Hypercube: Better diameter and bisection bandwidth, but higher degree and more complex wiring, harder to scale incrementally.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">Q2:</div> Explain how virtual channels help prevent deadlock in wormhole-routed networks.
+                        <div class="answer">
+                            Virtual channels share physical links but have separate buffer allocation. By providing multiple virtual paths per physical channel, they break circular dependencies that cause deadlock, allowing blocked packets to use alternative virtual channels.
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- MOCK MIDTERM EXAM -->
+            <section id="mock-exam" class="mock-exam">
+                <h2>🎯 Mock Midterm Exam</h2>
+                <p><strong>Time Limit:</strong> 90 minutes | <strong>Total Questions:</strong> 35 | <strong>Instructions:</strong> Choose the best answer for each question.</p>
+                
+                <div class="section">
+                    <h3>Mixed Questions (Chapters 1-7)</h3>
+                    
+                    <div class="question">
+                        <div class="question-number">1.</div> The performance equation CPU Time = (Instructions × CPI) ÷ Clock Frequency shows that performance can be improved by:
+                        <br>A) Only increasing clock frequency B) Only reducing instruction count C) Any combination of reducing instructions/CPI or increasing frequency D) Only reducing CPI
+                        <div class="answer">
+                            <span class="answer-label">Answer: C)</span> All three factors affect performance multiplicatively.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">2.</div> Amdahl's Law demonstrates that:
+                        <br>A) Parallel speedup is unlimited B) Serial portions limit maximum speedup C) More processors always help D) Memory is the bottleneck
+                        <div class="answer">
+                            <span class="answer-label">Answer: B)</span> Sequential code fraction limits achievable parallel speedup.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">3.</div> A 2-bit branch predictor with states "Strongly Taken, Weakly Taken, Weakly Not Taken, Strongly Not Taken" requires how many consecutive mispredictions to change from ST to SN?
+                        <br>A) 1 B) 2 C) 3 D) 4
+                        <div class="answer">
+                            <span class="answer-label">Answer: C)</span> Must go through ST→WT→WN→SN (3 mispredictions).
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">4.</div> Tournament predictors are superior because they:
+                        <br>A) Use more memory B) Adapt between different prediction schemes C) Predict perfectly D) Work only for loops
+                        <div class="answer">
+                            <span class="answer-label">Answer: B)</span> Meta-predictor chooses best scheme for each branch pattern.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">5.</div> In superscalar processors, register renaming eliminates:
+                        <br>A) RAW hazards B) WAR and WAW hazards C) Control hazards D) Cache misses
+                        <div class="answer">
+                            <span class="answer-label">Answer: B)</span> Renaming removes false dependencies (anti and output).
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">6.</div> The Reorder Buffer (ROB) in out-of-order processors primarily ensures:
+                        <br>A) Faster execution B) In-order instruction commit C) Better branch prediction D) Cache coherence
+                        <div class="answer">
+                            <span class="answer-label">Answer: B)</span> ROB maintains program order for commits and precise exceptions.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">7.</div> Tomasulo's algorithm uses reservation stations to:
+                        <br>A) Store instructions waiting for operands B) Predict branches C) Rename registers D) Handle exceptions
+                        <div class="answer">
+                            <span class="answer-label">Answer: A)</span> Reservation stations hold instructions until operands are available.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">8.</div> Flynn's taxonomy classifies SIMD as having:
+                        <br>A) Single instruction, single data B) Multiple instructions, single data C) Single instruction, multiple data D) Multiple instructions, multiple data
+                        <div class="answer">
+                            <span class="answer-label">Answer: C)</span> SIMD applies one instruction to multiple data elements.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">9.</div> In the MESI cache coherence protocol, the 'E' state stands for:
+                        <br>A) Empty B) Exclusive C) Error D) Evicted
+                        <div class="answer">
+                            <span class="answer-label">Answer: B)</span> Exclusive means only this cache has a clean copy.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">10.</div> False sharing in multiprocessor caches occurs when:
+                        <br>A) Cache prediction fails B) Different variables in the same cache line are accessed by different processors C) Cache size is insufficient D) Memory allocation fails
+                        <div class="answer">
+                            <span class="answer-label">Answer: B)</span> Causes unnecessary coherence traffic for unrelated variables.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">11.</div> UMA systems are characterized by:
+                        <br>A) No shared memory B) Variable memory access times C) Uniform memory access time D) Message passing only
+                        <div class="answer">
+                            <span class="answer-label">Answer: C)</span> All processors have equal access time to any memory location.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">12.</div> Directory-based cache coherence protocols scale better than snooping because they:
+                        <br>A) Use less memory B) Avoid broadcast messages C) Are simpler to implement D) Work only with UMA
+                        <div class="answer">
+                            <span class="answer-label">Answer: B)</span> Point-to-point messages instead of broadcast reduce network traffic.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">13.</div> Statistical sampling in architectural simulation is valuable because it:
+                        <br>A) Improves accuracy B) Dramatically reduces simulation time while maintaining accuracy C) Eliminates validation needs D) Works with any program
+                        <div class="answer">
+                            <span class="answer-label">Answer: B)</span> Simulates representative portions instead of entire program execution.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">14.</div> Trace-driven simulation cannot accurately model:
+                        <br>A) Cache behavior B) Speculative execution effects C) Branch prediction D) Pipeline stages
+                        <div class="answer">
+                            <span class="answer-label">Answer: B)</span> Pre-recorded traces miss architectural feedback on program behavior.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">15.</div> The warm-up period in simulation is needed to:
+                        <br>A) Check for bugs B) Initialize microarchitectural state C) Validate models D) Measure baseline performance
+                        <div class="answer">
+                            <span class="answer-label">Answer: B)</span> Brings caches, predictors to representative steady state.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">16.</div> Cycle-accurate simulation provides:
+                        <br>A) Fastest simulation speed B) Precise timing and performance metrics C) Lowest memory usage D) Easiest validation
+                        <div class="answer">
+                            <span class="answer-label">Answer: B)</span> Models exact cycle-by-cycle processor behavior.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">17.</div> In mesh networks, the diameter is approximately:
+                        <br>A) √n B) 2√n C) log n D) n
+                        <div class="answer">
+                            <span class="answer-label">Answer: B)</span> Maximum distance in 2D mesh scales with 2√n.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">18.</div> Hypercube networks have the advantage of:
+                        <br>A) Low degree B) Logarithmic diameter C) Low cost D) Simple wiring
+                        <div class="answer">
+                            <span class="answer-label">Answer: B)</span> Diameter grows as log n, providing good scalability.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">19.</div> Wormhole routing reduces latency by:
+                        <br>A) Using larger buffers B) Pipelining packet transmission C) Avoiding deadlock D) Increasing bandwidth
+                        <div class="answer">
+                            <span class="answer-label">Answer: B)</span> Packet header advances while tail follows through pipeline.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">20.</div> Virtual channels in interconnection networks help with:
+                        <br>A) Cost reduction B) Deadlock avoidance and throughput C) Simpler routing D) Power efficiency
+                        <div class="answer">
+                            <span class="answer-label">Answer: B)</span> Multiple virtual paths share physical links, improving utilization.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">21.</div> Dimension-order routing in mesh networks:
+                        <br>A) Always finds shortest path B) Is naturally deadlock-free C) Requires virtual channels D) Has high complexity
+                        <div class="answer">
+                            <span class="answer-label">Answer: B)</span> Fixed routing order prevents circular dependencies.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">22.</div> Bisection bandwidth measures:
+                        <br>A) Individual link bandwidth B) Minimum bandwidth when network is bisected C) Maximum achievable bandwidth D) Average bandwidth utilization
+                        <div class="answer">
+                            <span class="answer-label">Answer: B)</span> Critical metric for worst-case network throughput.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">23.</div> The Von Neumann bottleneck refers to:
+                        <br>A) CPU speed limitations B) Limited memory-processor communication bandwidth C) Cache miss penalties D) Branch misprediction costs
+                        <div class="answer">
+                            <span class="answer-label">Answer: B)</span> Memory bandwidth limits overall system performance.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">24.</div> Global history branch predictors perform well because they:
+                        <br>A) Use more bits B) Capture correlation between branches C) Predict perfectly D) Work only for loops
+                        <div class="answer">
+                            <span class="answer-label">Answer: B)</span> Recent branch outcomes from all branches provide context.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">25.</div> Out-of-order execution improves performance by:
+                        <br>A) Increasing clock frequency B) Executing independent instructions while others wait C) Reducing instruction count D) Improving cache hit rates
+                        <div class="answer">
+                            <span class="answer-label">Answer: B)</span> Avoids stalling entire pipeline on single dependency.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">26.</div> Cache coherence is primarily a concern in:
+                        <br>A) Single processor systems B) Distributed memory systems C) Shared memory multiprocessor systems D) Vector processors
+                        <div class="answer">
+                            <span class="answer-label">Answer: C)</span> Multiple caches can contain inconsistent copies of shared data.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">27.</div> Execution-driven simulation differs from trace-driven by:
+                        <br>A) Being faster B) Actually running the program during simulation C) Using less memory D) Being more accurate always
+                        <div class="answer">
+                            <span class="answer-label">Answer: B)</span> Executes instructions and captures architectural feedback effects.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">28.</div> Store-and-forward routing in networks:
+                        <br>A) Reduces latency B) Stores complete packets at each node before forwarding C) Uses no buffers D) Prevents deadlock
+                        <div class="answer">
+                            <span class="answer-label">Answer: B)</span> Each intermediate node fully receives packet before transmission.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">29.</div> The power wall in processor design refers to:
+                        <br>A) Memory power consumption B) Difficulty increasing clock speeds due to power constraints C) I/O power limitations D) Cache power requirements
+                        <div class="answer">
+                            <span class="answer-label">Answer: B)</span> Power consumption limits further frequency scaling.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">30.</div> Superscalar issue width is limited by:
+                        <br>A) Cache size B) Register file ports and complexity C) Memory bandwidth D) Branch prediction accuracy
+                        <div class="answer">
+                            <span class="answer-label">Answer: B)</span> Hardware complexity grows significantly with wider issue.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">31.</div> NUMA systems are characterized by:
+                        <br>A) No memory sharing B) Uniform access times C) Non-uniform memory access times D) Only message passing
+                        <div class="answer">
+                            <span class="answer-label">Answer: C)</span> Access time varies based on memory location relative to processor.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">32.</div> SimPoint methodology in simulation helps identify:
+                        <br>A) Cache optimal size B) Representative program phases C) Best processor configuration D) Memory requirements
+                        <div class="answer">
+                            <span class="answer-label">Answer: B)</span> Finds similar program intervals for efficient sampling.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">33.</div> Fat tree networks maintain:
+                        <br>A) Constant degree at all levels B) Constant bisection bandwidth C) Minimal cost D) Simple routing
+                        <div class="answer">
+                            <span class="answer-label">Answer: B)</span> Bandwidth increases toward root to avoid bottlenecks.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">34.</div> Branch Target Buffer (BTB) stores:
+                        <br>A) Branch conditions B) Prediction bits C) Target addresses of taken branches D) Branch instructions
+                        <div class="answer">
+                            <span class="answer-label">Answer: C)</span> Caches destination addresses for quick access.
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-number">35.</div> The main trade-off in architectural simulation is between:
+                        <br>A) Cost and complexity B) Accuracy and simulation speed C) Power and performance D) Memory and storage
+                        <div class="answer">
+                            <span class="answer-label">Answer: B)</span> More detailed models provide higher accuracy but run slower.
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- EXAM CHECKLIST -->
+            <section id="checklist" class="checklist">
+                <h2>📋 Midterm Exam Checklist</h2>
+                <p><strong>Final Preparation Checklist</strong> - Check off each item as you complete it:</p>
+
+                <div class="checklist-item">
+                    <input type="checkbox" id="check1">
+                    <label for="check1">Review all chapter summaries and key terms</label>
+                </div>
+                
+                <div class="checklist-item">
+                    <input type="checkbox" id="check2">
+                    <label for="check2">Complete all MCQs in each chapter (60+ questions total)</label>
+                </div>
+                
+                <div class="checklist-item">
+                    <input type="checkbox" id="check3">
+                    <label for="check3">Answer all True/False questions and understand explanations</label>
+                </div>
+                
+                <div class="checklist-item">
+                    <input type="checkbox" id="check4">
+                    <label for="check4">Review short Q&A responses for deeper understanding</label>
+                </div>
+                
+                <div class="checklist-item">
+                    <input type="checkbox" id="check5">
+                    <label for="check5">Take the complete Mock Midterm Exam (35 questions)</label>
+                </div>
+                
+                <div class="checklist-item">
+                    <input type="checkbox" id="check6">
+                    <label for="check6">Understand performance equation and its applications</label>
+                </div>
+                
+                <div class="checklist-item">
+                    <input type="checkbox" id="check7">
+                    <label for="check7">Know different branch prediction techniques and their trade-offs</label>
+                </div>
+                
+                <div class="checklist-item">
+                    <input type="checkbox" id="check8">
+                    <label for="check8">Understand superscalar execution: ROB, register renaming, Tomasulo's algorithm</label>
+                </div>
+                
+                <div class="checklist-item">
+                    <input type="checkbox" id="check9">
+                    <label for="check9">Master parallel processors: Flynn's taxonomy, cache coherence, MESI protocol</label>
+                </div>
+                
+                <div class="checklist-item">
+                    <input type="checkbox" id="check10">
+                    <label for="check10">Know simulation methodologies and statistical sampling techniques</label>
+                </div>
+                
+                <div class="checklist-item">
+                    <input type="checkbox" id="check11">
+                    <label for="check11">Understand network topologies, routing algorithms, and deadlock prevention</label>
+                </div>
+                
+                <div class="checklist-item">
+                    <input type="checkbox" id="check12">
+                    <label for="check12">Practice calculating network diameter, degree, and bisection bandwidth</label>
+                </div>
+                
+                <div class="checklist-item">
+                    <input type="checkbox" id="check13">
+                    <label for="check13">Review lecture slides and additional course materials</label>
+                </div>
+                
+                <div class="checklist-item">
+                    <input type="checkbox" id="check14">
+                    <label for="check14">Get adequate sleep before the exam (8+ hours)</label>
+                </div>
+                
+                <div class="checklist-item">
+                    <input type="checkbox" id="check15">
+                    <label for="check15">Prepare exam materials: calculator, pens, student ID, etc.</label>
+                </div>
+
+                <div style="margin-top: 2rem; padding: 1rem; background: #e8f5e8; border-radius: 5px; border-left: 4px solid #27ae60;">
+                    <h3 style="color: #27ae60; margin-bottom: 0.5rem;">📚 Quick Study Tips:</h3>
+                    <ul style="margin-left: 1rem;">
+                        <li><strong>Focus on understanding concepts</strong> rather than memorizing formulas</li>
+                        <li><strong>Practice problem-solving</strong> with different scenarios</li>
+                        <li><strong>Review incorrect answers</strong> and understand why they're wrong</li>
+                        <li><strong>Form study groups</strong> to discuss complex topics</li>
+                        <li><strong>Use active recall</strong> - test yourself without looking at answers</li>
+                        <li><strong>Make connections</strong> between different chapters and concepts</li>
+                    </ul>
+                </div>
+
+                <div style="margin-top: 1.5rem; padding: 1rem; background: #fff3cd; border-radius: 5px; border-left: 4px solid #ffc107;">
+                    <h3 style="color: #856404; margin-bottom: 0.5rem;">⏰ Time Management During Exam:</h3>
+                    <ul style="margin-left: 1rem;">
+                        <li><strong>Read all questions first</strong> to gauge difficulty</li>
+                        <li><strong>Start with easier questions</strong> to build confidence</li>
+                        <li><strong>Allocate ~2.5 minutes per question</strong> on average</li>
+                        <li><strong>Mark difficult questions</strong> and return to them later</li>
+                        <li><strong>Save 10-15 minutes</strong> for review and double-checking</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- PLACEHOLDER FOR CHECKLIST -->
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2026 Advanced Computer Architecture Study Guide</p>
+            <p>Generated for ENCS 5331 Midterm Preparation</p>
+            <p><em>Good luck with your exam!</em></p>
+        </footer>
+    </div>
+
+    <script>
+        // Simple JavaScript for interactivity
+        document.addEventListener('DOMContentLoaded', function() {
+            // Smooth scrolling for navigation links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+
+            // Add click handlers for checklist items
+            const checkboxes = document.querySelectorAll('.checklist-item input[type="checkbox"]');
+            checkboxes.forEach(checkbox => {
+                checkbox.addEventListener('change', function() {
+                    localStorage.setItem(this.id, this.checked);
+                });
+                
+                // Load saved state
+                const saved = localStorage.getItem(checkbox.id);
+                if (saved !== null) {
+                    checkbox.checked = saved === 'true';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

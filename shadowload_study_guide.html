@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShadowLoad: Exam Study Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            min-height: 100vh;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c3e50, #e74c3c);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .header .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 2rem;
+        }
+
+        .section {
+            margin: 2rem 0;
+            padding: 1.5rem;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            border-left: 4px solid #3498db;
+        }
+
+        .section h2 {
+            color: #2c3e50;
+            margin-bottom: 1rem;
+            font-size: 1.8rem;
+        }
+
+        .section h3 {
+            color: #34495e;
+            margin: 1.5rem 0 1rem 0;
+            font-size: 1.3rem;
+        }
+
+        .bullet-list {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .bullet-list li {
+            margin: 0.5rem 0;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #ecf0f1;
+        }
+
+        .bullet-list li:before {
+            content: "▸";
+            color: #3498db;
+            font-weight: bold;
+            margin-right: 0.5rem;
+        }
+
+        .glossary-term {
+            background: #f8f9fa;
+            padding: 1rem;
+            margin: 0.5rem 0;
+            border-radius: 5px;
+            border-left: 3px solid #3498db;
+        }
+
+        .term-name {
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 0.3rem;
+        }
+
+        .question {
+            background: #f8f9fa;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 5px;
+            border-left: 4px solid #3498db;
+        }
+
+        .question-number {
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .answer {
+            background: #d4edda;
+            padding: 0.5rem;
+            margin-top: 0.5rem;
+            border-radius: 3px;
+            border-left: 3px solid #27ae60;
+        }
+
+        .answer-label {
+            font-weight: bold;
+            color: #27ae60;
+        }
+
+        .method-step {
+            background: #e3f2fd;
+            padding: 1rem;
+            margin: 0.5rem 0;
+            border-radius: 5px;
+            border-left: 3px solid #2196f3;
+        }
+
+        .step-number {
+            font-weight: bold;
+            color: #1976d2;
+        }
+
+        .highlight {
+            background: #fff3cd;
+            padding: 1rem;
+            border-radius: 5px;
+            border: 1px solid #ffc107;
+            margin: 1rem 0;
+        }
+
+        .important {
+            background: #f8d7da;
+            padding: 1rem;
+            border-radius: 5px;
+            border: 1px solid #dc3545;
+            margin: 1rem 0;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .content {
+                padding: 1rem;
+            }
+            
+            .section {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>ShadowLoad: Injecting State into Hardware Prefetchers</h1>
+            <p class="subtitle">Exam-Focused Study Guide</p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="content">
+
+            <!-- 1. Main Idea, Problem, and Motivation -->
+            <section class="section">
+                <h2>🎯 Main Idea, Problem, and Motivation</h2>
+                
+                <h3>Problem:</h3>
+                <ul class="bullet-list">
+                    <li>Hardware prefetchers predict memory accesses and preload data into cache for performance</li>
+                    <li>Internal state of hardware prefetchers can act as a side channel, leaking information across security boundaries</li>
+                    <li>Missing isolation of hardware prefetcher state between applications or privilege levels</li>
+                    <li>Prefetcher state can be "poisoned" by injecting state from one context to influence another</li>
+                </ul>
+
+                <h3>Main Idea:</h3>
+                <ul class="bullet-list">
+                    <li>Develop ShadowLoad: technique to bring attacker-chosen, unaccessed victim memory into cache</li>
+                    <li>Develop FetchProbe: side channel to monitor memory access offsets with sub-cache-line granularity</li>
+                    <li>Exploit aliasing in prefetcher data structures to enable cross-context attacks</li>
+                </ul>
+
+                <h3>Motivation:</h3>
+                <ul class="bullet-list">
+                    <li>Extend attack surface of existing microarchitectural attacks (Meltdown, Collide+Power)</li>
+                    <li>Partially bypass L1TF mitigations on cloud platforms like AWS</li>
+                    <li>Enable attacks on side-channel hardened implementations</li>
+                    <li>Demonstrate security implications of shared prefetcher state across security domains</li>
+                </ul>
+            </section>
+
+            <!-- 2. Key Contributions -->
+            <section class="section">
+                <h2>💡 Key Contributions</h2>
+                
+                <div class="method-step">
+                    <span class="step-number">1.</span> <strong>ShadowLoad Attack Primitive:</strong> Novel technique to prefetch data at rest into CPU caches by exploiting previously unknown aliasing in hardware stride prefetcher data structures
+                </div>
+
+                <div class="method-step">
+                    <span class="step-number">2.</span> <strong>StrideRE Framework:</strong> Automated tool to reverse-engineer parameters required for hardware stride-prefetcher attacks, determining aliasing and prefetcher characteristics
+                </div>
+
+                <div class="method-step">
+                    <span class="step-number">3.</span> <strong>FetchProbe Side Channel:</strong> Technique to leak memory access offsets with sub-cache-line granularity across security boundaries, extending beyond control flow to data flow
+                </div>
+
+                <div class="method-step">
+                    <span class="step-number">4.</span> <strong>L1TF Mitigation Bypass:</strong> Demonstration that ShadowLoad can partially bypass L1Terminal Fault mitigations by bringing data into cache after flushing
+                </div>
+
+                <div class="method-step">
+                    <span class="step-number">5.</span> <strong>Enhanced Spectre Attacks:</strong> Showing FetchProbe can exploit Spectre gadgets insufficient for traditional cache-based attacks
+                </div>
+
+                <div class="method-step">
+                    <span class="step-number">6.</span> <strong>Real-world Impact:</strong> Successful attacks on side-channel hardened WolfSSL Base64 implementation, demonstrating practical relevance
+                </div>
+            </section>
+
+            <!-- 3. Core Concepts/Terms (Glossary) -->
+            <section class="section">
+                <h2>📚 Core Concepts & Terms</h2>
+
+                <div class="glossary-term">
+                    <div class="term-name">ShadowLoad</div>
+                    <div>Attack technique that exploits hardware prefetcher state injection to bring inaccessible victim data into cache by mistraining the stride prefetcher</div>
+                </div>
+
+                <div class="glossary-term">
+                    <div class="term-name">FetchProbe</div>
+                    <div>Side-channel attack that leaks partial addresses of victim memory loads by observing prefetching behavior with sub-cache-line granularity</div>
+                </div>
+
+                <div class="glossary-term">
+                    <div class="term-name">Stride Prefetcher</div>
+                    <div>Hardware prefetcher that detects patterns where addresses are accessed by fixed increments (strides) and preemptively fetches following addresses</div>
+                </div>
+
+                <div class="glossary-term">
+                    <div class="term-name">StrideRE</div>
+                    <div>Framework to automatically reverse-engineer features and parameters of stride prefetchers, including aliasing patterns and characteristics</div>
+                </div>
+
+                <div class="glossary-term">
+                    <div class="term-name">Prefetcher State Injection</div>
+                    <div>Technique where attacker trains prefetcher in one context to influence prefetching behavior in another security context</div>
+                </div>
+
+                <div class="glossary-term">
+                    <div class="term-name">Aliasing (Prefetcher)</div>
+                    <div>Condition where different memory addresses or instruction addresses map to same prefetcher data structure entry, enabling cross-context attacks</div>
+                </div>
+
+                <div class="glossary-term">
+                    <div class="term-name">Hardware Prefetcher</div>
+                    <div>CPU component that automatically predicts and preloads data into cache based on observed memory access patterns</div>
+                </div>
+
+                <div class="glossary-term">
+                    <div class="term-name">L1TF (L1 Terminal Fault)</div>
+                    <div>Meltdown variant (Foreshadow) that targets non-present page mappings, mitigated by L1 cache flushing on context switches</div>
+                </div>
+
+                <div class="glossary-term">
+                    <div class="term-name">Sub-cache-line Granularity</div>
+                    <div>Ability to detect memory accesses at byte-level precision (Intel) or 4-byte precision (AMD), finer than traditional 64-byte cache line granularity</div>
+                </div>
+
+                <div class="glossary-term">
+                    <div class="term-name">Collide+Power</div>
+                    <div>Software-based power analysis attack that exploits data collisions in shared CPU components to leak information through power consumption</div>
+                </div>
+            </section>
+
+            <!-- 4. Method/Approach -->
+            <section class="section">
+                <h2>⚙️ Method & Approach</h2>
+
+                <h3>ShadowLoad Method:</h3>
+                <div class="method-step">
+                    <span class="step-number">Step 1:</span> <strong>Prefetcher Mistraining:</strong> Attacker executes memory loads following stride pattern in their context (T1 to Tn)
+                </div>
+
+                <div class="method-step">
+                    <span class="step-number">Step 2:</span> <strong>Address Aliasing:</strong> Choose load instruction address and buffer addresses that alias with victim's addresses in prefetcher data structure
+                </div>
+
+                <div class="method-step">
+                    <span class="step-number">Step 3:</span> <strong>Victim Trigger:</strong> Single memory load in victim context (A) triggers prefetcher to continue the trained stride
+                </div>
+
+                <div class="method-step">
+                    <span class="step-number">Step 4:</span> <strong>Data Prefetch:</strong> Hardware prefetcher brings attacker-chosen victim data (P) into cache following learned stride
+                </div>
+
+                <h3>FetchProbe Method:</h3>
+                <div class="method-step">
+                    <span class="step-number">Step 1:</span> <strong>Victim Access:</strong> Wait for victim to access memory location A (unknown to attacker)
+                </div>
+
+                <div class="method-step">
+                    <span class="step-number">Step 2:</span> <strong>Stride Completion:</strong> Attacker makes accesses T2 to Tn to complete potential stride pattern
+                </div>
+
+                <div class="method-step">
+                    <span class="step-number">Step 3:</span> <strong>Prefetch Detection:</strong> If victim accessed aliasing address A, prefetcher brings Tn+1 into attacker's cache
+                </div>
+
+                <div class="method-step">
+                    <span class="step-number">Step 4:</span> <strong>Cache Observation:</strong> Use Flush+Reload to check if Tn+1 was prefetched, revealing whether victim accessed A
+                </div>
+
+                <h3>StrideRE Reverse Engineering:</h3>
+                <div class="method-step">
+                    <span class="step-number">Step 1:</span> <strong>Aliasing Discovery:</strong> Test bit flipping in instruction and target addresses to find which bits are used for prefetcher indexing
+                </div>
+
+                <div class="method-step">
+                    <span class="step-number">Step 2:</span> <strong>Characteristic Analysis:</strong> Determine maximum stride, page-crossing capability, stride granularity, and required access count
+                </div>
+
+                <div class="method-step">
+                    <span class="step-number">Step 3:</span> <strong>Cross-domain Testing:</strong> Verify whether prefetcher state is shared across security boundaries (user/kernel, hyperthreads)
+                </div>
+
+                <div class="method-step">
+                    <span class="step-number">Step 4:</span> <strong>Parameter Optimization:</strong> Find optimal conditions for triggering prefetching including timing and alignment requirements
+                </div>
+            </section>
+
+            <!-- 5. Important Figures/Tables -->
+            <section class="section">
+                <h2>📊 Important Figures & Tables</h2>
+
+                <div class="glossary-term">
+                    <div class="term-name">Table 1: Attack Comparison</div>
+                    <div>Shows ShadowLoad/FetchProbe are first to target AMD hardware prefetchers and achieve byte-level data flow leakage across multiple CPU vendors</div>
+                </div>
+
+                <div class="glossary-term">
+                    <div class="term-name">Table 2: StrideRE Results</div>
+                    <div>Demonstrates prefetcher characteristics across 16 CPUs including aliasing patterns, stride limits, and cross-page capabilities by microarchitecture</div>
+                </div>
+
+                <div class="glossary-term">
+                    <div class="term-name">Table 3: Collide+Power Results</div>
+                    <div>Shows linear regression coefficients proving ShadowLoad provides comparable power leakage to Spectre-RSB gadgets with better signal-to-noise ratio</div>
+                </div>
+
+                <div class="glossary-term">
+                    <div class="term-name">Figure 1: ShadowLoad Overview</div>
+                    <div>Illustrates mistrained stride prefetcher in attacker context leading to prefetch of victim data (P) after single victim access (A)</div>
+                </div>
+
+                <div class="glossary-term">
+                    <div class="term-name">Figure 2: FetchProbe Overview</div>
+                    <div>Shows how victim access (A) combined with attacker stride completion (T2-Tn) reveals whether specific address was accessed via prefetch observation</div>
+                </div>
+
+                <div class="glossary-term">
+                    <div class="term-name">Figure 3: PC Indexing Function</div>
+                    <div>Reveals exact mathematical function used by AMD Zen 1/2 CPUs to map 12 address bits to 1024 prefetcher equivalence classes</div>
+                </div>
+            </section>
+
+            <!-- 6. Exam Questions -->
+            <section class="section">
+                <h2>📝 Multiple Choice Questions</h2>
+
+                <div class="question">
+                    <div class="question-number">1.</div> What is the primary mechanism ShadowLoad exploits?
+                    <br>A) Branch prediction state B) Cache replacement policy C) Hardware prefetcher state injection D) TLB aliasing
+                    <div class="answer">
+                        <span class="answer-label">Answer: C)</span> ShadowLoad exploits missing isolation of prefetcher state between security contexts.
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-number">2.</div> Which CPUs are vulnerable to ShadowLoad attacks?
+                    <br>A) Only Intel CPUs B) Only AMD CPUs C) Intel and AMD CPUs up to Zen 2 D) All modern CPUs
+                    <div class="answer">
+                        <span class="answer-label">Answer: C)</span> Paper shows attacks work on Intel and AMD CPUs up to and including Zen 2.
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-number">3.</div> What granularity can FetchProbe achieve for memory access detection?
+                    <br>A) Cache line (64 bytes) B) Page level (4KB) C) Single bytes (Intel) or 4 bytes (AMD) D) Word level (8 bytes)
+                    <div class="answer">
+                        <span class="answer-label">Answer: C)</span> FetchProbe achieves sub-cache-line granularity: 1 byte on Intel, 4 bytes on AMD.
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-number">4.</div> How many memory accesses are typically required to train a stride prefetcher?
+                    <br>A) 1-2 accesses B) 3-4 accesses C) 8-10 accesses D) 16+ accesses
+                    <div class="answer">
+                        <span class="answer-label">Answer: B)</span> Intel requires 3 accesses, AMD requires 3-4 accesses depending on stride size.
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-number">5.</div> What does StrideRE automatically determine?
+                    <br>A) Cache miss ratios B) Prefetcher aliasing patterns and characteristics C) Branch prediction accuracy D) Power consumption
+                    <div class="answer">
+                        <span class="answer-label">Answer: B)</span> StrideRE reverse-engineers prefetcher parameters needed for attacks.
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-number">6.</div> Which mitigation does ShadowLoad partially bypass?
+                    <br>A) ASLR B) DEP/NX bit C) L1TF cache flushing D) Control Flow Integrity
+                    <div class="answer">
+                        <span class="answer-label">Answer: C)</span> ShadowLoad brings data back into cache after L1TF mitigation flushes it.
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-number">7.</div> What is the key requirement for ShadowLoad to work across security domains?
+                    <br>A) Shared memory B) Address aliasing in prefetcher data structures C) Hyperthreading D) Identical page tables
+                    <div class="answer">
+                        <span class="answer-label">Answer: B)</span> Aliasing allows attacker and victim to use same prefetcher entries.
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-number">8.</div> How does FetchProbe differ from traditional cache side channels?
+                    <br>A) It's faster B) It works across privilege boundaries C) It has sub-cache-line granularity D) It requires no shared memory
+                    <div class="answer">
+                        <span class="answer-label">Answer: C)</span> FetchProbe can detect accesses at byte level, not just 64-byte cache lines.
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-number">9.</div> Which attack does the paper combine with ShadowLoad to leak uncached data?
+                    <br>A) Spectre B) Meltdown C) Rowhammer D) Flush+Reload
+                    <div class="answer">
+                        <span class="answer-label">Answer: B)</span> ShadowLoad brings uncached data into cache so Meltdown can leak it.
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-number">10.</div> What is the maximum stride size on AMD Zen CPUs?
+                    <br>A) 1984 bytes B) 4096 bytes C) 8192 bytes D) 16384 bytes
+                    <div class="answer">
+                        <span class="answer-label">Answer: C)</span> AMD Zen 1 and Zen 2 CPUs have maximum stride of 8192 bytes.
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-number">11.</div> Which Intel CPU generation is NOT vulnerable to the stride prefetcher attacks?
+                    <br>A) Sandy Bridge B) Skylake C) Coffee Lake D) All tested Intel CPUs are vulnerable
+                    <div class="answer">
+                        <span class="answer-label">Answer: D)</span> Paper shows vulnerability across all tested Intel generations.
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-number">12.</div> How does ShadowLoad enhance Collide+Power attacks?
+                    <br>A) Increases power consumption B) Replaces need for speculative prefetch gadgets C) Works on more CPU types D) Reduces attack time
+                    <div class="answer">
+                        <span class="answer-label">Answer: B)</span> Hardware prefetching replaces complex Spectre-based prefetch gadgets.
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-number">13.</div> What side channel implementation was successfully attacked using FetchProbe?
+                    <br>A) OpenSSL AES B) WolfSSL Base64 C) MbedTLS RSA D) Intel SGX enclaves
+                    <div class="answer">
+                        <span class="answer-label">Answer: B)</span> FetchProbe defeated WolfSSL's side-channel hardened Base64 implementation.
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-number">14.</div> How many bits of load instruction address are used for aliasing on Intel Coffee Lake?
+                    <br>A) 6 bits B) 8 bits C) 10 bits D) 12 bits
+                    <div class="answer">
+                        <span class="answer-label">Answer: B)</span> Coffee Lake uses least significant 8 bits for instruction address aliasing.
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-number">15.</div> What is the primary limitation preventing attacks on AMD Zen 3?
+                    <br>A) Different stride granularity B) No instruction address aliasing C) Faster prefetchers D) Hardware mitigations
+                    <div class="answer">
+                        <span class="answer-label">Answer: B)</span> Zen 3 CPUs do not show the aliasing behavior required for attacks.
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-number">16.</div> Which measurement technique does StrideRE primarily use?
+                    <br>A) Power analysis B) Timing analysis C) Flush+Reload D) Electromagnetic analysis
+                    <div class="answer">
+                        <span class="answer-label">Answer: C)</span> StrideRE relies on Flush+Reload to detect if memory locations are cached.
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-number">17.</div> What is the success rate of ShadowLoad on AMD Zen CPUs?
+                    <br>A) 25-50% B) 67.5-99.9% C) 10-20% D) Nearly 100%
+                    <div class="answer">
+                        <span class="answer-label">Answer: B)</span> Paper reports 67.5% to 99.9% success rate on AMD Zen 1 and Zen 2.
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-number">18.</div> Can ShadowLoad cross virtual machine boundaries?
+                    <br>A) No, VM isolation prevents it B) Yes, when targeting hypervisor C) Only with nested virtualization D) Only on AMD-V
+                    <div class="answer">
+                        <span class="answer-label">Answer: B)</span> Paper demonstrates VM-to-hypervisor attacks breaking KASLR.
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-number">19.</div> What is the recommended software mitigation?
+                    <br>A) Disable hyperthreading B) Turn off hardware prefetchers C) Use stronger ASLR D) Increase cache sizes
+                    <div class="answer">
+                        <span class="answer-label">Answer: B)</span> Disabling hardware prefetchers completely prevents these attacks.
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-number">20.</div> How does FetchProbe enable new Spectre attacks?
+                    <br>A) It finds new gadgets B) It works without speculation C) It exploits gadgets insufficient for cache attacks D) It bypasses mitigations
+                    <div class="answer">
+                        <span class="answer-label">Answer: C)</span> Sub-cache-line precision enables Spectre gadgets that lack traditional spreading.
+                    </div>
+                </div>
+            </section>
+
+            <!-- Short Q&A -->
+            <section class="section">
+                <h2>💬 Short Answer Questions</h2>
+
+                <div class="question">
+                    <div class="question-number">Q1:</div> Define ShadowLoad and explain how it differs from traditional cache attacks.
+                    <div class="answer">
+                        ShadowLoad is an attack that exploits hardware prefetcher state injection to bring inaccessible victim data into cache. Unlike traditional cache attacks that observe existing memory accesses, ShadowLoad forces the hardware to prefetch chosen victim data that was never architecturally accessed.
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-number">Q2:</div> How does aliasing enable cross-domain prefetcher attacks?
+                    <div class="answer">
+                        Prefetcher data structures use partial address bits for indexing. When attacker and victim addresses have matching bits in the aliasing pattern, they map to the same prefetcher entry, allowing the attacker to influence victim prefetching behavior across security boundaries.
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-number">Q3:</div> Why is FetchProbe's sub-cache-line granularity significant for security?
+                    <div class="answer">
+                        Traditional cache attacks are limited to 64-byte cache line granularity. FetchProbe's byte-level precision defeats side-channel mitigations that rely on accessing multiple cache lines to hide the specific data being used.
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-number">Q4:</div> Explain how ShadowLoad bypasses L1TF mitigations.
+                    <div class="answer">
+                        L1TF mitigations flush the L1 cache on VM exits. However, ShadowLoad can train the prefetcher to bring hypervisor data back into cache after the flush by using post-flush memory accesses as prefetch triggers.
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-number">Q5:</div> What are the key parameters StrideRE reverse-engineers?
+                    <div class="answer">
+                        StrideRE determines: (1) aliasing patterns for instruction and target addresses, (2) maximum learnable stride, (3) required number of training accesses, (4) stride granularity, (5) page-crossing capabilities, (6) cross-domain state sharing.
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-number">Q6:</div> Compare the effectiveness of ShadowLoad vs Spectre gadgets for Collide+Power.
+                    <div class="answer">
+                        ShadowLoad shows comparable performance to Spectre-RSB gadgets with 1.33x stronger correlation coefficient, indicating less noise. It provides a simpler alternative to complex speculative prefetch gadgets while maintaining similar leakage capabilities.
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-number">Q7:</div> Why are AMD Zen 3 CPUs not vulnerable to these attacks?
+                    <div class="answer">
+                        AMD Zen 3 CPUs do not exhibit the aliasing behavior in their prefetcher data structures that enables cross-context state injection. Without aliasing, attackers cannot influence victim prefetching behavior.
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-number">Q8:</div> How does FetchProbe attack the WolfSSL Base64 implementation?
+                    <div class="answer">
+                        WolfSSL's Base64 decoder accesses both cache lines of a lookup table to prevent cache-based side channels. FetchProbe's byte-granularity reveals which specific byte within the cache line was accessed, breaking the mitigation.
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-number">Q9:</div> What hardware changes could mitigate these attacks?
+                    <div class="answer">
+                        Hardware mitigations include: (1) using address-space identifiers to tag prefetcher state by security domain, (2) adding instructions to clear prefetcher state on context switches, (3) restricting cross-domain prefetching via MSR bits.
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-number">Q10:</div> Describe the threat model for these attacks in cloud environments.
+                    <div class="answer">
+                        Cloud platforms like AWS use many CPUs vulnerable to L1TF and these prefetcher attacks. VMs can attack hypervisors, break KASLR, and potentially leak sensitive hypervisor memory across virtual machine boundaries.
+                    </div>
+                </div>
+            </section>
+
+            <!-- True/False -->
+            <section class="section">
+                <h2>✅ True/False Questions</h2>
+
+                <div class="question">
+                    <div class="question-number">1.</div> ShadowLoad requires shared memory between attacker and victim.
+                    <div class="answer">
+                        <span class="answer-label">False</span> - ShadowLoad works through prefetcher aliasing without requiring shared memory.
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-number">2.</div> FetchProbe can only monitor control flow, not data flow.
+                    <div class="answer">
+                        <span class="answer-label">False</span> - FetchProbe monitors data flow (memory load targets) with sub-cache-line granularity.
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-number">3.</div> Hardware prefetchers are isolated between hyperthreads.
+                    <div class="answer">
+                        <span class="answer-label">True</span> - Paper reports no cross-hyperthread or cross-core prefetching observed.
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-number">4.</div> Apple M1/M2 CPUs are vulnerable to these stride prefetcher attacks.
+                    <div class="answer">
+                        <span class="answer-label">False</span> - Apple M1/M2 prefetchers do not show load-target aliasing required for attacks.
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-number">5.</div> ShadowLoad can bring arbitrary kernel memory into cache from userspace.
+                    <div class="answer">
+                        <span class="answer-label">False</span> - ShadowLoad requires a victim memory load gadget and is limited by stride constraints.
+                    </div>
+                </div>
+            </section>
+
+            <!-- General Questions -->
+            <section class="section">
+                <h2>🤔 General Questions the Instructor May Ask</h2>
+
+                <div class="highlight">
+                    <h3>Conceptual Understanding:</h3>
+                    <ul class="bullet-list">
+                        <li>Why is hardware prefetcher state isolation important for security?</li>
+                        <li>How do microarchitectural attacks exploit implementation details versus architectural features?</li>
+                        <li>What makes sub-cache-line side channels particularly dangerous?</li>
+                        <li>Why are cloud environments especially vulnerable to these attacks?</li>
+                    </ul>
+                </div>
+
+                <div class="highlight">
+                    <h3>Design Trade-offs:</h3>
+                    <ul class="bullet-list">
+                        <li>What are the performance implications of disabling hardware prefetchers as mitigation?</li>
+                        <li>Why might CPU vendors choose shared vs. isolated prefetcher state?</li>
+                        <li>How does prefetcher complexity affect attack surface?</li>
+                        <li>What's the trade-off between prefetcher effectiveness and security?</li>
+                    </ul>
+                </div>
+
+                <div class="highlight">
+                    <h3>Attack Limitations:</h3>
+                    <ul class="bullet-list">
+                        <li>What factors limit the scope of data ShadowLoad can reach?</li>
+                        <li>Why don't these attacks work on newer AMD Zen 3 architectures?</li>
+                        <li>What makes StrideRE necessary for these attacks?</li>
+                        <li>How do page boundaries affect prefetcher attack capabilities?</li>
+                    </ul>
+                </div>
+
+                <div class="highlight">
+                    <h3>Mitigation Strategies:</h3>
+                    <ul class="bullet-list">
+                        <li>Why is marking memory as uncachable an effective mitigation?</li>
+                        <li>How could future hardware designs prevent these attacks?</li>
+                        <li>What software-level defenses are possible against prefetcher attacks?</li>
+                        <li>How do these mitigations compare to Spectre defenses?</li>
+                    </ul>
+                </div>
+
+                <div class="highlight">
+                    <h3>Broader Security Implications:</h3>
+                    <ul class="bullet-list">
+                        <li>How do prefetcher attacks change the threat model for cloud computing?</li>
+                        <li>What does this research reveal about hardware security validation?</li>
+                        <li>How might these techniques evolve with future CPU designs?</li>
+                        <li>What lessons does this teach about performance vs. security trade-offs?</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- What to Memorize vs Understand -->
+            <section class="section">
+                <h2>🧠 What to Memorize vs. What to Understand</h2>
+
+                <div class="important">
+                    <h3>📝 MEMORIZE (Facts & Numbers):</h3>
+                    <ul class="bullet-list">
+                        <li><strong>CPU Vulnerabilities:</strong> Intel and AMD up to Zen 2 are vulnerable, Zen 3 is not</li>
+                        <li><strong>Granularity:</strong> 1 byte on Intel, 4 bytes on AMD for FetchProbe</li>
+                        <li><strong>Training Requirements:</strong> 3 accesses (Intel), 3-4 accesses (AMD)</li>
+                        <li><strong>Maximum Strides:</strong> 8192 bytes (AMD Zen), 1984 bytes (older Intel), ≥16384 (newer Intel)</li>
+                        <li><strong>Aliasing Bits:</strong> 8 bits (Coffee Lake), 10 bits (Ice Lake), 12 bits (AMD Zen)</li>
+                        <li><strong>Success Rates:</strong> 67.5-99.9% (AMD), 46.8-97.9% (most Intel)</li>
+                        <li><strong>Key Mitigation:</strong> Disable hardware prefetchers</li>
+                    </ul>
+                </div>
+
+                <div class="highlight">
+                    <h3>🎯 UNDERSTAND (Concepts & Mechanisms):</h3>
+                    <ul class="bullet-list">
+                        <li><strong>Attack Principles:</strong> How prefetcher state injection enables cross-domain data access</li>
+                        <li><strong>Aliasing Concept:</strong> Why partial address matching allows cross-context exploitation</li>
+                        <li><strong>ShadowLoad Flow:</strong> Mistrain → Alias → Trigger → Prefetch sequence</li>
+                        <li><strong>FetchProbe Mechanism:</strong> How stride completion reveals victim access patterns</li>
+                        <li><strong>Security Implications:</strong> Why sub-cache-line precision defeats existing mitigations</li>
+                        <li><strong>L1TF Bypass:</strong> How post-flush prefetching circumvents cache clearing</li>
+                        <li><strong>Threat Model:</strong> Cross-domain attacks in cloud/virtualized environments</li>
+                        <li><strong>Defense Strategies:</strong> Hardware isolation, software clearing, uncachable memory</li>
+                    </ul>
+                </div>
+
+                <div class="important">
+                    <h3>🔄 ANALYZE (Problem-Solving Skills):</h3>
+                    <ul class="bullet-list">
+                        <li><strong>Attack Feasibility:</strong> Given CPU model, determine vulnerability and attack parameters</li>
+                        <li><strong>Mitigation Selection:</strong> Choose appropriate defense based on threat model and constraints</li>
+                        <li><strong>Performance Trade-offs:</strong> Evaluate security vs. performance impact of mitigations</li>
+                        <li><strong>Attack Chaining:</strong> How prefetcher attacks enable/enhance other microarchitectural attacks</li>
+                        <li><strong>Evolution Prediction:</strong> Anticipate how future hardware might address these vulnerabilities</li>
+                    </ul>
+                </div>
+            </section>
+
+        </main>
+    </div>
+</body>
+</html>
